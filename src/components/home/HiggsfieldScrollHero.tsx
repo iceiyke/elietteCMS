@@ -35,14 +35,10 @@ function shouldSkipHeavyVideoForNetwork(): boolean {
   ).connection;
   if (!conn) return false;
   if (conn.saveData) return true;
-  if (
-    conn.effectiveType === "slow-2g" ||
-    conn.effectiveType === "2g" ||
-    conn.effectiveType === "3g"
-  ) {
+  if (conn.effectiveType === "slow-2g" || conn.effectiveType === "2g") {
     return true;
   }
-  if (typeof conn.downlink === "number" && conn.downlink > 0 && conn.downlink < 1.5) {
+  if (typeof conn.downlink === "number" && conn.downlink > 0 && conn.downlink < 0.6) {
     return true;
   }
   return false;
