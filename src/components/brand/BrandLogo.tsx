@@ -12,79 +12,116 @@ export function BrandLogo({
   className = "",
 }: BrandLogoProps) {
   const isDarkSurface = variant === "dark";
-  const gradientId = React.useId();
+  const rawId = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const goldGradId = `sovereign-gold-${rawId}`;
+  const goldBrightId = `sovereign-bright-${rawId}`;
 
   return (
-    <div className={`inline-flex items-center gap-3.5 select-none ${className}`}>
-      {/* Custom Architectural Crest Emblem */}
+    <div
+      className={`inline-flex items-center gap-3 sm:gap-3.5 select-none ${className}`}
+    >
+      {/* Option 1: The Sovereign Shield & Keystone Crest */}
       <svg
-        width="40"
-        height="40"
-        viewBox="0 0 44 44"
+        width="46"
+        height="46"
+        viewBox="0 0 56 56"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
         className="shrink-0"
       >
-        <rect
-          x="1.5"
-          y="1.5"
-          width="41"
-          height="41"
-          rx="2"
-          fill={isDarkSurface ? "#0B1D36" : "#071324"}
-          stroke="#C5A059"
-          strokeWidth="1.5"
-        />
-        <rect
-          x="5.5"
-          y="5.5"
-          width="33"
-          height="33"
-          rx="1"
-          stroke="#C5A059"
-          strokeOpacity="0.35"
-          strokeWidth="0.85"
-        />
-        {/* Stylized Geometric 'E' Pillars representing Multi-Divisional Strength */}
-        <path
-          d="M14 13H30V16H17.5V20.5H27.5V23.5H17.5V28H30V31H14V13Z"
-          fill={`url(#${gradientId})`}
-        />
         <defs>
           <linearGradient
-            id={gradientId}
-            x1="14"
-            y1="13"
-            x2="30"
-            y2="31"
+            id={goldGradId}
+            x1="6"
+            y1="4"
+            x2="50"
+            y2="52"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stopColor="#DFC286" />
-            <stop offset="0.5" stopColor="#C5A059" />
-            <stop offset="1" stopColor="#DFC286" />
+            <stop offset="0%" stopColor="#F2D99D" />
+            <stop offset="35%" stopColor="#C5A059" />
+            <stop offset="70%" stopColor="#9A7432" />
+            <stop offset="100%" stopColor="#E6C885" />
+          </linearGradient>
+          <linearGradient
+            id={goldBrightId}
+            x1="10"
+            y1="8"
+            x2="46"
+            y2="48"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#FFF0C7" />
+            <stop offset="50%" stopColor="#D4AF63" />
+            <stop offset="100%" stopColor="#A88038" />
           </linearGradient>
         </defs>
+
+        {/* Outer Bevelled Heraldic Shield */}
+        <path
+          d="M28 3L49 10.5V27.5C49 40.5 39.8 49.4 28 53.5C16.2 49.4 7 40.5 7 27.5V10.5L28 3Z"
+          fill={isDarkSurface ? "#0B1D36" : "#071324"}
+          stroke={`url(#${goldGradId})`}
+          strokeWidth="2"
+        />
+
+        {/* Inner Filigree Shield Line */}
+        <path
+          d="M28 7.2L45 13.3V27.2C45 37.9 37.5 45.5 28 49.2C18.5 45.5 11 37.9 11 27.2V13.3L28 7.2Z"
+          stroke="#C5A059"
+          strokeOpacity="0.38"
+          strokeWidth="1"
+        />
+
+        {/* Crown Diamond Keystone */}
+        <path
+          d="M28 10.5L31.2 13.7L28 16.9L24.8 13.7L28 10.5Z"
+          fill={`url(#${goldBrightId})`}
+        />
+
+        {/* Sculpted Architectural 'E' & Spine */}
+        <path
+          d="M18.5 19.5H37.5L35.5 22.8H22.5V26.6H34.2L32.6 29.8H22.5V33.8H36.5L34.5 37.2H18.5V19.5Z"
+          fill={`url(#${goldBrightId})`}
+        />
+
+        {/* Bottom Honour Point Chevron */}
+        <path
+          d="M25 41.5L28 44.5L31 41.5"
+          stroke={`url(#${goldGradId})`}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
       </svg>
 
+      {/* Executive Wordmark Lockup */}
       <div className="flex flex-col">
         <span
-          className={`font-serif text-xl sm:text-2xl font-bold tracking-[0.14em] uppercase leading-none ${
+          className={`font-serif text-xl sm:text-[22px] font-bold tracking-[0.18em] uppercase leading-none ${
             isDarkSurface ? "text-white" : "text-navy-950"
           }`}
         >
-          Eliette
+          ELIETTE
         </span>
-        <span
-          className={`text-[10px] font-semibold tracking-[0.24em] uppercase mt-1 ${
-            isDarkSurface ? "text-gold-400" : "text-gold-600"
-          }`}
-        >
-          Company Limited
-        </span>
+        <div className="mt-1.5 flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className={`inline-block h-px w-3.5 sm:w-4 shrink-0 ${
+              isDarkSurface ? "bg-gold-300/50" : "bg-gold-600/45"
+            }`}
+          />
+          <span
+            className={`whitespace-nowrap text-[10px] sm:text-[10.5px] font-semibold tracking-[0.22em] uppercase leading-none ${
+              isDarkSurface ? "text-gold-300" : "text-gold-600"
+            }`}
+          >
+            COMPANY LIMITED
+          </span>
+        </div>
         {showTagline && (
           <span
-            className={`text-[11px] mt-1 tracking-wide ${
+            className={`mt-1.5 text-[11px] tracking-wide ${
               isDarkSurface ? "text-ivory-200/80" : "text-slate-600"
             }`}
           >

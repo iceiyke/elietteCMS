@@ -1,0 +1,20 @@
+<svg width="64" height="64" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fav-gold" x1="6" y1="4" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2D99D"/>
+      <stop offset="35%" stop-color="#C5A059"/>
+      <stop offset="70%" stop-color="#9A7432"/>
+      <stop offset="100%" stop-color="#E6C885"/>
+    </linearGradient>
+    <linearGradient id="fav-bright" x1="10" y1="8" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF0C7"/>
+      <stop offset="50%" stop-color="#D4AF63"/>
+      <stop offset="100%" stop-color="#A88038"/>
+    </linearGradient>
+  </defs>
+  <path d="M28 2.2L50 10V27.6C50 41.2 40.4 50.4 28 54.5C15.6 50.4 6 41.2 6 27.6V10L28 2.2Z" fill="#071324" stroke="url(#fav-gold)" stroke-width="2.2"/>
+  <path d="M28 6.8L45.5 13V27.2C45.5 38.2 37.8 46 28 49.8C18.2 46 10.5 38.2 10.5 27.2V13L28 6.8Z" stroke="#C5A059" stroke-opacity="0.4" stroke-width="1"/>
+  <path d="M28 10.2L31.4 13.6L28 17L24.6 13.6L28 10.2Z" fill="url(#fav-bright)"/>
+  <path d="M18.2 19.5H37.8L35.7 23H22.4V26.6H34.4L32.7 30H22.4V33.8H36.8L34.7 37.4H18.2V19.5Z" fill="url(#fav-bright)"/>
+  <path d="M24.8 41.6L28 44.8L31.2 41.6" stroke="url(#fav-gold)" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
