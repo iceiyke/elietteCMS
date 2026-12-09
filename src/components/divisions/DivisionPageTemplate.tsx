@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { DivisionEnquiryForm } from "@/components/forms/DivisionEnquiryForm";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
+import { optimizeImageUrl } from "@/lib/image-utils";
 import type { EnquiryType } from "@/lib/constants";
 
 interface ServiceItem {
@@ -123,8 +124,9 @@ export function DivisionPageTemplate({
               <div className="relative rounded-sm border border-gold-500/40 bg-navy-900 p-2 shadow-2xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={division.heroImage}
+                  src={optimizeImageUrl(division.heroImage, 1000, 78)}
                   alt={division.name}
+                  decoding="async"
                   className="h-72 w-full rounded-sm object-cover sm:h-80"
                 />
                 <div className="mt-2 flex items-center justify-between bg-navy-950 px-4 py-2.5 text-xs text-ivory-100/80">

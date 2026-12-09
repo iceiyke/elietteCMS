@@ -5,6 +5,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { getPublishedProjects } from "@/lib/queries";
 import { DIVISION_ROUTES } from "@/lib/constants";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
+import { optimizeImageUrl } from "@/lib/image-utils";
 
 export const metadata: Metadata = {
   title: "Projects and Case Studies",
@@ -84,8 +85,10 @@ export default async function ProjectsPage({
                 <div className="relative h-56 overflow-hidden bg-navy-950">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={proj.coverImageUrl}
+                    src={optimizeImageUrl(proj.coverImageUrl, 760, 75)}
                     alt={proj.title}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute top-4 left-4">

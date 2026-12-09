@@ -18,6 +18,8 @@ import {
   getPublishedProjects,
 } from "@/lib/queries";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
+import { HiggsfieldScrollHero } from "@/components/home/HiggsfieldScrollHero";
+import { optimizeImageUrl } from "@/lib/image-utils";
 
 export const dynamic = "force-dynamic";
 
@@ -37,8 +39,14 @@ export default async function HomePage() {
 
   return (
     <div>
-      {/* Executive Hero */}
-      <section className="relative overflow-hidden bg-navy-architectural text-white py-20 sm:py-28 lg:py-32 border-b border-gold-500/30">
+      {/* Claude + Higgsfield Scroll-Scrubbed Mist Hero (Previewed Above Current Hero) */}
+      <HiggsfieldScrollHero />
+
+      {/* Current Deep Navy Executive Hero */}
+      <section
+        id="corporate-hero"
+        className="relative overflow-hidden bg-navy-architectural text-white py-20 sm:py-28 lg:py-32 border-b border-gold-500/30"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-7">
@@ -220,8 +228,10 @@ export default async function HomePage() {
                   <div className="relative h-56 overflow-hidden bg-navy-950">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={div.heroImage}
+                      src={optimizeImageUrl(div.heroImage, 760, 74)}
                       alt={div.name}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/20 to-transparent" />
@@ -365,8 +375,10 @@ export default async function HomePage() {
                 <div className="h-48 overflow-hidden bg-navy-950">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={post.coverImageUrl}
+                    src={optimizeImageUrl(post.coverImageUrl, 680, 74)}
                     alt={post.title}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>

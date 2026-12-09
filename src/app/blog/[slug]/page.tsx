@@ -6,6 +6,7 @@ import { ArrowLeft, Calendar, Clock, User, ArrowRight } from "lucide-react";
 import { getBlogPostBySlug, getRelatedBlogPosts } from "@/lib/queries";
 import { SafeMarkdown } from "@/components/blog/SafeMarkdown";
 import { COMPANY_NAME } from "@/lib/constants";
+import { optimizeImageUrl } from "@/lib/image-utils";
 
 export const dynamic = "force-dynamic";
 
@@ -141,8 +142,9 @@ export default async function BlogArticlePage({
           <div className="mb-10 overflow-hidden rounded-sm border border-navy-900/15 shadow-md">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={post.coverImageUrl}
+              src={optimizeImageUrl(post.coverImageUrl, 1080, 78)}
               alt={post.title}
+              decoding="async"
               className="h-72 w-full object-cover sm:h-96"
             />
           </div>

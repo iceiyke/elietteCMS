@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { getActiveDivisions } from "@/lib/queries";
+import { optimizeImageUrl } from "@/lib/image-utils";
 
 export const metadata: Metadata = {
   title: "Our Business Divisions",
@@ -62,8 +63,10 @@ export default async function DivisionsOverviewPage() {
                   <div className="overflow-hidden rounded-sm border border-gold-500/35 bg-navy-950 shadow-md">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={div.heroImage}
+                      src={optimizeImageUrl(div.heroImage, 800, 75)}
                       alt={div.name}
+                      loading="lazy"
+                      decoding="async"
                       className="h-64 w-full object-cover sm:h-72"
                     />
                   </div>

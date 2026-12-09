@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Search, Calendar, Clock, User, ArrowRight, X } from "lucide-react";
 import { getBlogCategories, getPublishedBlogPosts } from "@/lib/queries";
+import { optimizeImageUrl } from "@/lib/image-utils";
 
 export const metadata: Metadata = {
   title: "Blog and Insights",
@@ -166,8 +167,10 @@ export default async function BlogIndexPage({
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={post.coverImageUrl}
+                      src={optimizeImageUrl(post.coverImageUrl, 680, 74)}
                       alt={post.title}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     {category && (

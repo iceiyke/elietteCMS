@@ -1,0 +1,411 @@
+/* Scoped Claude + Higgsfield Scroll-Scrubbed Mist Hero (Unified onto Core Brand Fonts) */
+.higgs-hero {
+  --hf-canvas: #F1EEE7;
+  --hf-deep: #0B1D36;
+  --hf-accent: #C5A059;
+  --hf-accent-hover: #B48A3A;
+  --hf-text-primary: #0B1D36;
+  --hf-line-strong: rgba(11, 29, 54, 0.42);
+  --hf-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --hf-tglow: 0 0 1px rgba(241, 238, 231, 0.92),
+    0 2px 14px rgba(241, 238, 231, 0.88),
+    0 8px 40px rgba(241, 238, 231, 0.78);
+  --hf-wrap: min(1180px, calc(100% - 48px));
+
+  position: relative;
+  height: 450vh;
+  color: var(--hf-text-primary);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.higgs-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #d9d4c8;
+}
+
+.higgs-poster,
+.higgs-ending-fallback,
+.higgs-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-size: cover;
+  background-position: center;
+}
+
+.higgs-ending-fallback {
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.higgs-stage video {
+  opacity: 0;
+  transition: opacity 0.8s var(--hf-ease);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.higgs-stage.video-ready video {
+  opacity: 1;
+}
+
+.higgs-stage.video-failed video,
+.higgs-stage.lite-network video {
+  display: none;
+}
+
+.higgs-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 120% 90% at 50% 45%,
+    rgba(241, 238, 231, 0) 40%,
+    rgba(241, 238, 231, 0.38) 100%
+  );
+}
+
+.higgs-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--veil, 0);
+  background: linear-gradient(
+    180deg,
+    rgba(241, 238, 231, 0.92) 0%,
+    rgba(241, 238, 231, 0.82) 30%,
+    rgba(241, 238, 231, 0.55) 52%,
+    rgba(241, 238, 231, 0) 74%
+  );
+}
+
+.higgs-band {
+  position: absolute;
+  left: max(24px, calc((100% - 1180px) / 2));
+  top: 52%;
+  transform: translateY(-50%);
+  max-width: 660px;
+  opacity: 0;
+  text-shadow: var(--hf-tglow);
+  pointer-events: none;
+}
+
+.higgs-band::before {
+  content: "";
+  position: absolute;
+  inset: -45% -40%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: calc(0.3 + 0.7 * var(--k, 1));
+  background: radial-gradient(
+    ellipse 58% 54% at 46% 50%,
+    rgba(241, 238, 231, 0.68) 0%,
+    rgba(241, 238, 231, 0.44) 45%,
+    rgba(241, 238, 231, 0.12) 68%,
+    rgba(241, 238, 231, 0) 82%
+  );
+}
+
+.higgs-band.on {
+  pointer-events: auto;
+}
+
+.higgs-band h1,
+.higgs-band h2,
+.higgs-static-copy h1 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--hf-text-primary);
+  margin: 0;
+}
+
+.higgs-band h1,
+.higgs-band h2 {
+  font-size: clamp(2.75rem, 6.2vw, 5.25rem);
+  max-width: 14ch;
+  line-height: 1.02;
+}
+
+.higgs-band .higgs-sub {
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+  line-height: 1.6;
+  color: #132B4C;
+  max-width: 36ch;
+  margin-top: 1.1rem;
+}
+
+.higgs-band .higgs-kicker {
+  margin-bottom: 1.35rem;
+}
+
+.higgs-band-2 {
+  left: auto;
+  right: max(24px, calc((100% - 1180px) / 2));
+  text-align: right;
+}
+
+.higgs-band-2 h2,
+.higgs-band-2 .higgs-sub {
+  margin-left: auto;
+}
+
+.higgs-band-2::before {
+  background: radial-gradient(
+    ellipse 58% 54% at 54% 50%,
+    rgba(241, 238, 231, 0.78) 0%,
+    rgba(241, 238, 231, 0.58) 45%,
+    rgba(241, 238, 231, 0.12) 68%,
+    rgba(241, 238, 231, 0) 82%
+  );
+}
+
+.higgs-band-3 {
+  top: clamp(124px, 17vh, 172px);
+  transform: none;
+}
+
+.higgs-band-3::before {
+  display: none;
+}
+
+.higgs-band-3 h2 {
+  max-width: 15ch;
+}
+
+.higgs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.higgs-band-3 .higgs-row {
+  margin-top: 1.6rem;
+}
+
+.higgs-band-3 .higgs-stage-sub {
+  opacity: var(--ks, 0);
+  transform: translateY(calc((1 - var(--ks, 0)) * 14px));
+}
+
+.higgs-band-3 .higgs-stage-cta {
+  opacity: var(--kb, 0);
+  transform: translateY(calc((1 - var(--kb, 0)) * 14px));
+}
+
+/* Chips & Buttons */
+.higgs-chip {
+  display: inline-block;
+  font: 600 0.72rem/1 var(--font-sans), system-ui, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--hf-text-primary);
+  background: rgba(250, 247, 240, 0.72);
+  border: 1px solid rgba(11, 29, 54, 0.18);
+  border-radius: 2px;
+  padding: 0.7em 1.1em;
+  backdrop-filter: blur(10px);
+  text-shadow: none;
+}
+
+.higgs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 46px;
+  padding: 0.8em 1.5em;
+  border-radius: 2px;
+  font: 600 0.92rem/1 var(--font-sans), sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.3s var(--hf-ease),
+    color 0.3s var(--hf-ease),
+    border-color 0.3s var(--hf-ease),
+    transform 0.3s var(--hf-ease),
+    box-shadow 0.3s var(--hf-ease);
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+.higgs-btn-gold {
+  background: #071324;
+  color: #FFFFFF;
+  border-color: rgba(197, 160, 89, 0.55);
+  box-shadow: 0 6px 22px -10px rgba(7, 19, 36, 0.55);
+}
+
+.higgs-btn-gold:hover {
+  background: #132B4C;
+  transform: translateY(-1px);
+}
+
+.higgs-btn-ghost {
+  border-color: var(--hf-line-strong);
+  color: var(--hf-text-primary);
+  background: rgba(250, 247, 240, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+.higgs-btn-ghost:hover {
+  border-color: var(--hf-text-primary);
+  background: rgba(250, 247, 240, 0.95);
+}
+
+/* Progress Ring & Scroll Cue */
+.higgs-ring {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  width: 40px;
+  height: 40px;
+  color: var(--hf-text-primary);
+  transform: rotate(-90deg);
+}
+
+.higgs-ring-fill {
+  stroke-dashoffset: var(--ld, 126);
+  transition: stroke-dashoffset 0.2s linear;
+}
+
+.higgs-stage.video-ready .higgs-ring,
+.higgs-stage.video-failed .higgs-ring,
+.higgs-stage.lite-network .higgs-ring {
+  opacity: 0;
+  transition: opacity 0.6s var(--hf-ease);
+}
+
+.higgs-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  opacity: 0.9;
+  animation: higgsCue 3.2s var(--hf-ease) infinite;
+  animation-delay: -1s;
+}
+
+@keyframes higgsCue {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 6px);
+  }
+}
+
+.higgs-hero.scrolled .higgs-cue {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+/* Split-Word Animation FX */
+.higgs-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.higgs-split .w {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.higgs-fx-blur {
+  position: relative;
+  display: block;
+}
+
+.higgs-fx-blur .soft {
+  position: absolute;
+  inset: 0;
+  filter: blur(10px);
+  opacity: calc(1 - var(--k, 0));
+}
+
+.higgs-fx-blur .sharp {
+  display: block;
+  opacity: var(--k, 0);
+  transform: scale(calc(0.97 + 0.03 * var(--k, 0)));
+}
+
+.higgs-fx-part .w {
+  --kc: clamp(0, calc(var(--k, 0) * 1.6), 1);
+  opacity: var(--kc);
+  transform: translateX(calc((1 - var(--kc)) * var(--jx, 0px)));
+}
+
+.higgs-fx-rise .w {
+  --kc: clamp(0, calc((var(--k, 0) - var(--th, 0)) * 3), 1);
+  opacity: var(--kc);
+  transform: translateY(calc((1 - var(--kc)) * 26px));
+}
+
+/* Static Mobile / Reduced-Motion Fallback (Matches 5 Gates in JS) */
+.higgs-static-hero {
+  display: none;
+}
+
+@media (max-width: 720px),
+  (orientation: portrait) and (max-width: 1024px),
+  (orientation: portrait) and (pointer: coarse),
+  (orientation: landscape) and (pointer: coarse) and (max-height: 560px),
+  (prefers-reduced-motion: reduce) {
+  .higgs-hero {
+    height: auto;
+  }
+  .higgs-stage {
+    display: none;
+  }
+  .higgs-static-hero {
+    display: flex;
+    align-items: flex-end;
+    min-height: 88svh;
+    padding: 96px 0 56px;
+    background: linear-gradient(
+        180deg,
+        rgba(241, 238, 231, 0.15) 0%,
+        rgba(241, 238, 231, 0.35) 40%,
+        rgba(241, 238, 231, 0.94) 78%,
+        var(--hf-canvas) 100%
+      ),
+      url("/hero/hero-ending-mobile.jpg") center 30% / cover no-repeat;
+  }
+  .higgs-static-copy {
+    width: var(--hf-wrap);
+    margin-inline: auto;
+  }
+  .higgs-static-copy h1 {
+    font-size: clamp(2.3rem, 9vw, 3.6rem);
+    max-width: 13ch;
+    line-height: 1.06;
+    margin-top: 1.2rem;
+  }
+  .higgs-static-copy .higgs-sub {
+    font-size: 1.08rem;
+    line-height: 1.6;
+    color: #132B4C;
+    max-width: 36ch;
+    margin: 1rem 0 1.6rem;
+  }
+}
+
+@media (max-height: 560px) {
+  .higgs-cue,
+  .higgs-ring {
+    display: none;
+  }
+}

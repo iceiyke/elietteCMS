@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import { getProjectBySlug } from "@/lib/queries";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
+import { optimizeImageUrl } from "@/lib/image-utils";
 
 export const dynamic = "force-dynamic";
 
@@ -75,8 +76,9 @@ export default async function ProjectDetailPage({
           <div className="overflow-hidden rounded-sm border border-navy-900/15">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={project.coverImageUrl}
+              src={optimizeImageUrl(project.coverImageUrl, 1080, 78)}
               alt={project.title}
+              decoding="async"
               className="h-72 w-full object-cover sm:h-96"
             />
           </div>
