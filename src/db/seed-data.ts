@@ -699,23 +699,27 @@ At Eliette Company Limited, our advisory framework helps organizations build int
 
     if (!adminPassword) {
       adminPassword = `Eliette!${crypto.randomBytes(9).toString("hex")}`;
-      const noticePath = path.resolve(
-        process.cwd(),
-        "data",
-        ".admin-bootstrap.txt"
-      );
-      fs.mkdirSync(path.dirname(noticePath), { recursive: true });
-      fs.writeFileSync(
-        noticePath,
-        [
-          "ELIETTE COMPANY LIMITED — LOCAL GENERATED ADMIN CREDENTIALS",
-          "Keep this file confidential (excluded via .gitignore).",
-          `Email: ${adminEmail}`,
-          `Password: ${adminPassword}`,
-          `Generated At: ${now}`,
-        ].join("\n"),
-        "utf8"
-      );
+      try {
+        const noticePath = path.resolve(
+          process.cwd(),
+          "data",
+          ".admin-bootstrap.txt"
+        );
+        fs.mkdirSync(path.dirname(noticePath), { recursive: true });
+        fs.writeFileSync(
+          noticePath,
+          [
+            "ELIETTE COMPANY LIMITED — LOCAL GENERATED ADMIN CREDENTIALS",
+            "Keep this file confidential (excluded via .gitignore).",
+            `Email: ${adminEmail}`,
+            `Password: ${adminPassword}`,
+            `Generated At: ${now}`,
+          ].join("\n"),
+          "utf8"
+        );
+      } catch {
+        // Read-only serverless filesystem fallback when env vars are omitted
+      }
     }
 
     const passwordHash = await bcrypt.hash(adminPassword, 12);

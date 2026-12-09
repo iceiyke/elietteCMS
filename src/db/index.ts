@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { createClient, type Client } from "@libsql/client";
 import { drizzle, type LibSQLDatabase } from "drizzle-orm/libsql";
@@ -11,26 +12,42 @@ const globalForDb = globalThis as unknown as {
 };
 
 function resolveDatabaseUrl(): string {
-  const configured = process.env.DATABASE_URL?.trim();
+  const configured =
+    process.env.DATABASE_URL?.trim() ||
+    process.env.TURSO_DATABASE_URL?.trim();
   if (configured) {
     if (configured.startsWith("file:")) {
       const relPath = configured.slice("file:".length);
       const absPath = path.resolve(process.cwd(), relPath);
-      fs.mkdirSync(path.dirname(absPath), { recursive: true });
-      return `file:${absPath}`;
+      try {
+        fs.mkdirSync(path.dirname(absPath), { recursive: true });
+        return `file:${absPath}`;
+      } catch {
+        return `file:${path.join(os.tmpdir(), "eliette.db")}`;
+      }
     }
     return configured;
   }
-  const defaultPath = path.resolve(process.cwd(), "data", "eliette.db");
-  fs.mkdirSync(path.dirname(defaultPath), { recursive: true });
-  return `file:${defaultPath}`;
+  if (process.env.VERCEL) {
+    return `file:${path.join(os.tmpdir(), "eliette.db")}`;
+  }
+  try {
+    const defaultPath = path.resolve(process.cwd(), "data", "eliette.db");
+    fs.mkdirSync(path.dirname(defaultPath), { recursive: true });
+    return `file:${defaultPath}`;
+  } catch {
+    return `file:${path.join(os.tmpdir(), "eliette.db")}`;
+  }
 }
 
 export const client: Client =
   globalForDb.libsqlClient ??
   createClient({
     url: resolveDatabaseUrl(),
-    authToken: process.env.DATABASE_AUTH_TOKEN || undefined,
+    authToken:
+      process.env.DATABASE_AUTH_TOKEN?.trim() ||
+      process.env.TURSO_AUTH_TOKEN?.trim() ||
+      undefined,
   });
 
 if (process.env.NODE_ENV !== "production") {
