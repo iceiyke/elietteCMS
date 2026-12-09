@@ -41,7 +41,7 @@ export default async function ContactPage({
     "Flat 11, Ayodele Ogunlolu Street. NUJ Phase 1, Arepo - Ogun State.";
   const email =
     settings["corporate.primary_email"]?.value ||
-    "[Placeholder: enquiries@official-domain-pending]";
+    "eliette.limited@gmail.com";
   const phone =
     settings["corporate.primary_phone"]?.value || "+2349057996556";
   const hours =
@@ -52,6 +52,7 @@ export default async function ContactPage({
     settings["corporate.primary_email"]?.isPlaceholder ||
     settings["corporate.primary_phone"]?.isPlaceholder;
   const isPhoneLive = !settings["corporate.primary_phone"]?.isPlaceholder && !phone.includes("Placeholder");
+  const isEmailLive = !settings["corporate.primary_email"]?.isPlaceholder && !email.includes("Placeholder");
   const cleanDigits = phone.replace(/[^0-9]/g, "");
 
   return (
@@ -145,7 +146,16 @@ export default async function ContactPage({
                       <p className="text-xs font-semibold uppercase tracking-wider text-navy-900">
                         Electronic Mail
                       </p>
-                      <p className="mt-1 text-slate-600 break-all">{email}</p>
+                      {isEmailLive ? (
+                        <a
+                          href={`mailto:${email}`}
+                          className="mt-1 block font-medium text-navy-950 hover:text-gold-700 break-all"
+                        >
+                          {email}
+                        </a>
+                      ) : (
+                        <p className="mt-1 text-slate-600 break-all">{email}</p>
+                      )}
                     </div>
                   </li>
 

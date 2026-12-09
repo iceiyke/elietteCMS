@@ -20,9 +20,9 @@ export default async function PrivacyPolicyPage() {
     settings["corporate.primary_phone"]?.value || "+2349057996556";
   const email =
     settings["corporate.primary_email"]?.value ||
-    "[Placeholder: privacy@official-domain-pending]";
+    "eliette.limited@gmail.com";
   const isEmailPlaceholder =
-    settings["corporate.primary_email"]?.isPlaceholder ?? true;
+    settings["corporate.primary_email"]?.isPlaceholder ?? false;
 
   return (
     <div>
@@ -145,7 +145,17 @@ export default async function PrivacyPolicyPage() {
               <strong>Telephone / WhatsApp:</strong> {phone}
             </p>
             <p>
-              <strong>Contact Email:</strong> {email}
+              <strong>Contact Email:</strong>{" "}
+              {!isEmailPlaceholder ? (
+                <a
+                  href={`mailto:${email}`}
+                  className="font-medium text-navy-950 underline hover:text-gold-700"
+                >
+                  {email}
+                </a>
+              ) : (
+                email
+              )}
             </p>
           </div>
         </div>

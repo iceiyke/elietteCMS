@@ -68,7 +68,7 @@ export default async function RootLayout({
         "Flat 11, Ayodele Ogunlolu Street. NUJ Phase 1, Arepo - Ogun State.",
       primaryEmail:
         settings["corporate.primary_email"]?.value ||
-        "[Placeholder: enquiries@official-domain-pending]",
+        "eliette.limited@gmail.com",
       primaryPhone:
         settings["corporate.primary_phone"]?.value || "+2349057996556",
       rcNumber: settings["corporate.rc_number"]?.value || "RC 1493666",
@@ -85,6 +85,8 @@ export default async function RootLayout({
     name: COMPANY_NAME,
     slogan: COMPANY_TAGLINE,
     url: siteUrl,
+    email: contactSettings?.primaryEmail || "eliette.limited@gmail.com",
+    telephone: contactSettings?.primaryPhone || "+2349057996556",
     description:
       "International trading, solar energy technology, automobile sourcing, and business consultancy enterprise operating from Nigeria.",
   };

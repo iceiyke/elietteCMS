@@ -28,11 +28,12 @@ export function SiteFooter({ contactSettings }: SiteFooterProps) {
     contactSettings?.registeredAddress ||
     "Flat 11, Ayodele Ogunlolu Street. NUJ Phase 1, Arepo - Ogun State.";
   const email =
-    contactSettings?.primaryEmail || "[Placeholder: official-email@pending-domain]";
+    contactSettings?.primaryEmail || "eliette.limited@gmail.com";
   const phone = contactSettings?.primaryPhone || "+2349057996556";
   const rcNumber = contactSettings?.rcNumber || "RC 1493666";
   const cleanDigits = phone.replace(/[^0-9]/g, "");
   const isPhoneLive = !phone.includes("Placeholder") && cleanDigits.length >= 10;
+  const isEmailLive = !email.includes("Placeholder") && email.includes("@");
 
   return (
     <footer className="bg-navy-950 text-ivory-100 border-t border-gold-500/30">
@@ -185,7 +186,16 @@ export function SiteFooter({ contactSettings }: SiteFooterProps) {
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="h-4 w-4 text-gold-400 shrink-0 mt-0.5" aria-hidden="true" />
-                <span className="break-all">{email}</span>
+                {isEmailLive ? (
+                  <a
+                    href={`mailto:${email}`}
+                    className="hover:text-gold-300 transition-colors break-all"
+                  >
+                    {email}
+                  </a>
+                ) : (
+                  <span className="break-all">{email}</span>
+                )}
               </li>
             </ul>
           </div>

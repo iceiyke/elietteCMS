@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import bcrypt from "bcryptjs";
-import { count } from "drizzle-orm";
+import { count, eq } from "drizzle-orm";
 import { db } from "./index";
 import {
   businessDivisions,
@@ -307,8 +307,8 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
         key: "corporate.primary_email",
         section: "Contact & Office",
         label: "Official Corporate Email",
-        value: "[Placeholder: enquiries@official-domain-pending]",
-        isPlaceholder: true,
+        value: "eliette.limited@gmail.com",
+        isPlaceholder: false,
         updatedAt: now,
       },
       {
@@ -355,6 +355,20 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
         updatedAt: now,
       },
     ]);
+  } else {
+    const existingEmail = await db.query.siteContent.findFirst({
+      where: eq(siteContent.key, "corporate.primary_email"),
+    });
+    if (existingEmail && existingEmail.value.startsWith("[Placeholder:")) {
+      await db
+        .update(siteContent)
+        .set({
+          value: "eliette.limited@gmail.com",
+          isPlaceholder: false,
+          updatedAt: now,
+        })
+        .where(eq(siteContent.key, "corporate.primary_email"));
+    }
   }
 
   // 3. Blog Categories & Editorial Articles
