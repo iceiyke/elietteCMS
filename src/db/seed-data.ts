@@ -5,6 +5,10 @@ import bcrypt from "bcryptjs";
 import { count, eq } from "drizzle-orm";
 import { db } from "./index";
 import {
+  DEFAULT_LEADERSHIP_NOTICE,
+  DEFAULT_LEADERSHIP_PROFILES,
+} from "@/lib/leadership";
+import {
   businessDivisions,
   siteContent,
   blogCategories,
@@ -346,11 +350,26 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
         updatedAt: now,
       },
       {
+        key: "about.leadership_visibility",
+        section: "About Us",
+        label: "Executive Leadership Section Visibility",
+        value: "VISIBLE",
+        isPlaceholder: false,
+        updatedAt: now,
+      },
+      {
         key: "about.leadership_notice",
         section: "About Us",
-        label: "Executive Leadership Profiles",
-        value:
-          "[Placeholder: Official Board of Directors & Executive Leadership biographies will be published here upon formal release by Eliette Company Limited.]",
+        label: "Executive Leadership Intro Text",
+        value: DEFAULT_LEADERSHIP_NOTICE,
+        isPlaceholder: true,
+        updatedAt: now,
+      },
+      {
+        key: "about.leadership_profiles",
+        section: "About Us",
+        label: "Executive Leadership & Directorate Profiles",
+        value: JSON.stringify(DEFAULT_LEADERSHIP_PROFILES),
         isPlaceholder: true,
         updatedAt: now,
       },
@@ -369,6 +388,28 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
         })
         .where(eq(siteContent.key, "corporate.primary_email"));
     }
+
+    await db
+      .insert(siteContent)
+      .values([
+        {
+          key: "about.leadership_visibility",
+          section: "About Us",
+          label: "Executive Leadership Section Visibility",
+          value: "VISIBLE",
+          isPlaceholder: false,
+          updatedAt: now,
+        },
+        {
+          key: "about.leadership_profiles",
+          section: "About Us",
+          label: "Executive Leadership & Directorate Profiles",
+          value: JSON.stringify(DEFAULT_LEADERSHIP_PROFILES),
+          isPlaceholder: true,
+          updatedAt: now,
+        },
+      ])
+      .onConflictDoNothing();
   }
 
   // 3. Blog Categories & Editorial Articles

@@ -21,6 +21,11 @@
 }
 
 @layer base {
+  :root {
+    --font-cormorant: "Cormorant Garamond";
+    --font-jakarta: "Plus Jakarta Sans";
+  }
+
   html {
     scroll-behavior: smooth;
     background-color: #FFFFFF;

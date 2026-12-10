@@ -11,6 +11,10 @@ import {
 } from "lucide-react";
 import { getSiteSettingsMap } from "@/lib/queries";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
+import {
+  DEFAULT_LEADERSHIP_NOTICE,
+  parseLeadershipProfiles,
+} from "@/lib/leadership";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -34,9 +38,16 @@ export default async function AboutPage() {
   const registeredAddress =
     settings["corporate.registered_address"]?.value ||
     "Flat 11, Ayodele Ogunlolu Street. NUJ Phase 1, Arepo - Ogun State.";
-  const leadershipNotice =
-    settings["about.leadership_notice"]?.value ||
-    "[Placeholder: Official Board of Directors & Executive Leadership biographies will be published here upon formal release.]";
+  const isLeadershipVisible =
+    settings["about.leadership_visibility"]?.value !== "HIDDEN";
+  const leadershipNotice = settings["about.leadership_notice"]
+    ? settings["about.leadership_notice"].value
+    : DEFAULT_LEADERSHIP_NOTICE;
+  const showLeadershipBanner =
+    settings["about.leadership_notice"]?.isPlaceholder ?? true;
+  const leadershipProfiles = parseLeadershipProfiles(
+    settings["about.leadership_profiles"]?.value
+  );
 
   return (
     <div>
@@ -192,56 +203,112 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Executive Leadership Placeholder Section */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
-              Governance & Leadership
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-navy-950 sm:text-4xl">
-              Executive Leadership & Directorate
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              {leadershipNotice}
-            </p>
-          </div>
-
-          <PlaceholderNotice
-            variant="banner"
-            label="Executive Biographies Pending Stakeholder Upload"
-            detail="In strict compliance with corporate disclosure standards, placeholder cards below contain no invented names or credentials and can be updated anytime from the Admin Content Manager."
-            className="mt-6"
-          />
-
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              "Managing Director / Chief Executive Officer",
-              "Director, International Trade & Operations",
-              "Head, Technical & Advisory Services",
-            ].map((roleTitle, i) => (
-              <div
-                key={i}
-                className="rounded-sm border border-dashed border-navy-900/25 bg-ivory-50/60 p-7"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-sm bg-navy-950 text-gold-400">
-                  <UserCheck className="h-6 w-6" />
-                </div>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-gold-700">
-                  [Placeholder Profile]
+      {/* Executive Leadership & Directorate Section (Configurable & Removable via Admin CMS) */}
+      {isLeadershipVisible ? (
+        <section className="py-16 lg:py-24 bg-white">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+                Governance &amp; Leadership
+              </p>
+              <h2 className="mt-2 font-serif text-3xl font-bold text-navy-950 sm:text-4xl">
+                Executive Leadership &amp; Directorate
+              </h2>
+              {leadershipNotice && (
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  {leadershipNotice}
                 </p>
-                <h3 className="mt-1 font-serif text-xl font-bold text-navy-950">
-                  {roleTitle}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                  Verified executive name, professional background, and portrait
-                  will be displayed upon formal publication approval.
-                </p>
+              )}
+            </div>
+
+            {showLeadershipBanner && (
+              <PlaceholderNotice
+                variant="banner"
+                label="Executive Biographies Pending Stakeholder Upload"
+                detail="In strict compliance with corporate disclosure standards, placeholder cards below contain no invented names or credentials and can be edited or hidden anytime from the Admin Content Manager."
+                className="mt-6"
+              />
+            )}
+
+            {leadershipProfiles.length > 0 && (
+              <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {leadershipProfiles.map((profile) => (
+                  <div
+                    key={profile.id}
+                    className={
+                      profile.isPlaceholder
+                        ? "rounded-sm border border-dashed border-navy-900/25 bg-ivory-50/60 p-7"
+                        : "rounded-sm border border-navy-900/15 bg-ivory-50 p-7 shadow-sm"
+                    }
+                  >
+                    {profile.imageUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={profile.imageUrl}
+                        alt={profile.fullName || profile.roleTitle}
+                        className="h-16 w-16 rounded-sm object-cover border border-gold-500/40"
+                      />
+                    ) : (
+                      <div className="flex h-12 w-12 items-center justify-center rounded-sm bg-navy-950 text-gold-400">
+                        <UserCheck className="h-6 w-6" />
+                      </div>
+                    )}
+
+                    {profile.isPlaceholder ? (
+                      <>
+                        <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-gold-700">
+                          [Placeholder Profile]
+                        </p>
+                        {profile.fullName && (
+                          <p className="mt-1 font-serif text-lg font-bold text-navy-950">
+                            {profile.fullName}
+                          </p>
+                        )}
+                        <h3 className="mt-1 font-serif text-xl font-bold text-navy-950">
+                          {profile.roleTitle}
+                        </h3>
+                      </>
+                    ) : (
+                      <>
+                        <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-gold-700">
+                          {profile.roleTitle}
+                        </p>
+                        <h3 className="mt-1 font-serif text-2xl font-bold text-navy-950">
+                          {profile.fullName || profile.roleTitle}
+                        </h3>
+                      </>
+                    )}
+
+                    {profile.bio && (
+                      <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                        {profile.bio}
+                      </p>
+                    )}
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            )}
 
-          <div className="mt-12 flex flex-wrap gap-4">
+            <div className="mt-12 flex flex-wrap gap-4">
+              <Link
+                href="/divisions"
+                className="inline-flex items-center gap-2 rounded-sm bg-navy-950 px-6 py-3.5 text-sm font-semibold text-white hover:bg-navy-800 transition-colors"
+              >
+                <span>Review Our Four Business Divisions</span>
+                <ArrowRight className="h-4 w-4 text-gold-400" />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-sm border border-navy-900/25 px-6 py-3.5 text-sm font-semibold text-navy-950 hover:bg-ivory-50 transition-colors"
+              >
+                Contact Corporate Desk
+              </Link>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="py-12 bg-white">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-wrap gap-4">
             <Link
               href="/divisions"
               className="inline-flex items-center gap-2 rounded-sm bg-navy-950 px-6 py-3.5 text-sm font-semibold text-white hover:bg-navy-800 transition-colors"
@@ -256,8 +323,8 @@ export default async function AboutPage() {
               Contact Corporate Desk
             </Link>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }
