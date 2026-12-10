@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
+import { RichTextField } from "@/components/admin/RichTextField";
+import { FormattedText } from "@/components/ui/FormattedText";
 
 interface LeadRow {
   id: string;
@@ -157,12 +159,13 @@ export function LeadsManager({
               <option value="LOW">LOW Priority</option>
             </select>
           </div>
-          <textarea
+          <RichTextField
+            label="Commercial Context & Follow-Up Notes"
             rows={2}
-            placeholder="Commercial context & follow-up notes..."
+            placeholder="Commercial context, pricing notes, & follow-up reminders..."
             value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+            onChange={setNotes}
+            allowBlocks={false}
           />
           <button
             type="submit"
@@ -240,7 +243,9 @@ export function LeadsManager({
                     </select>
                   </td>
                   <td className="p-4 min-w-[240px]">
-                    <p className="text-slate-700">{lead.notes}</p>
+                    <div className="text-slate-700">
+                      <FormattedText content={lead.notes} mode="inline" />
+                    </div>
                   </td>
                 </tr>
               ))}

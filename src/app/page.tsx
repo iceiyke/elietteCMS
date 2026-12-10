@@ -20,6 +20,7 @@ import {
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
 import { HiggsfieldScrollHero } from "@/components/home/HiggsfieldScrollHero";
 import { optimizeImageUrl } from "@/lib/image-utils";
+import { FormattedText } from "@/components/ui/FormattedText";
 
 export const dynamic = "force-dynamic";
 
@@ -248,7 +249,7 @@ export default async function HomePage() {
                   <div className="flex flex-1 flex-col justify-between p-7">
                     <div>
                       <p className="text-sm leading-relaxed text-slate-700">
-                        {div.summary}
+                        <FormattedText content={div.summary} mode="inline" />
                       </p>
                       <ul className="mt-5 space-y-2 border-t border-ivory-200 pt-4">
                         {services.slice(0, 3).map((s, idx) => (
@@ -332,7 +333,11 @@ export default async function HomePage() {
                     {proj.title}
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-ivory-100/75 line-clamp-3">
-                    {proj.summary}
+                    <FormattedText
+                      content={proj.summary}
+                      mode="inline"
+                      tone="inverse"
+                    />
                   </p>
                 </div>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-400">
@@ -393,7 +398,7 @@ export default async function HomePage() {
                       <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                     </h3>
                     <p className="mt-2 text-sm text-slate-600 line-clamp-3">
-                      {post.excerpt}
+                      <FormattedText content={post.excerpt} mode="inline" />
                     </p>
                   </div>
 

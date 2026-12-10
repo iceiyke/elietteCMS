@@ -4,6 +4,7 @@ import { MapPin, Phone, Mail, Clock, ShieldCheck } from "lucide-react";
 import { DivisionEnquiryForm } from "@/components/forms/DivisionEnquiryForm";
 import { getSiteSettingsMap } from "@/lib/queries";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
+import { FormattedText } from "@/components/ui/FormattedText";
 import type { EnquiryType } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -107,7 +108,9 @@ export default async function ContactPage({
                       <p className="text-xs font-semibold uppercase tracking-wider text-navy-900">
                         Registered Office
                       </p>
-                      <p className="mt-1 text-slate-600">{address}</p>
+                      <p className="mt-1 text-slate-600">
+                        <FormattedText content={address} mode="inline" />
+                      </p>
                     </div>
                   </li>
 
@@ -165,7 +168,9 @@ export default async function ContactPage({
                       <p className="text-xs font-semibold uppercase tracking-wider text-navy-900">
                         Operating Hours
                       </p>
-                      <p className="mt-1 text-slate-600">{hours}</p>
+                      <p className="mt-1 text-slate-600">
+                        <FormattedText content={hours} mode="inline" />
+                      </p>
                     </div>
                   </li>
                 </ul>

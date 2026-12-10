@@ -4,6 +4,9 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Plus, ExternalLink } from "lucide-react";
+import { ImageUploadField } from "@/components/admin/ImageUploadField";
+import { RichTextField } from "@/components/admin/RichTextField";
+import { FormattedText } from "@/components/ui/FormattedText";
 
 interface CategoryRow {
   id: string;
@@ -236,40 +239,37 @@ export function BlogManager({
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold uppercase text-navy-900">
-                Cover Image URL
-              </label>
-              <input
-                type="url"
+              <ImageUploadField
+                label="Article Cover Image (Upload File or Paste URL)"
                 value={coverImageUrl}
-                onChange={(e) => setCoverImageUrl(e.target.value)}
-                className="mt-1 w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                onChange={setCoverImageUrl}
+                helperText="Supports JPG, PNG, WebP, GIF, AVIF, and SVG. Oversized photos are automatically optimized for fast loading."
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold uppercase text-navy-900">
-                Summary Excerpt *
-              </label>
-              <textarea
+              <RichTextField
+                label="Summary Excerpt *"
                 rows={2}
                 required
                 value={excerpt}
-                onChange={(e) => setExcerpt(e.target.value)}
-                className="mt-1 w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                onChange={setExcerpt}
+                allowBlocks={false}
+                placeholder="Concise executive summary shown on article cards and header..."
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold uppercase text-navy-900">
-                Article Body (Markdown: ## Headings, ### Subheadings, - Lists, **Bold**) *
-              </label>
-              <textarea
-                rows={10}
+              <RichTextField
+                label="Article Body *"
+                rows={11}
                 required
                 value={contentMarkdown}
-                onChange={(e) => setContentMarkdown(e.target.value)}
-                className="mt-1 w-full rounded-sm border border-slate-300 px-3 py-2 font-mono text-sm"
+                onChange={setContentMarkdown}
+                allowBlocks={true}
+                allowInlineImages={true}
+                monospace={true}
+                placeholder="Write your article using the formatting toolbar above (Bold, Italic, Underline, Headings, Lists, Line Breaks, Links, and Inline Image Uploads)..."
               />
             </div>
 
@@ -345,7 +345,7 @@ export function BlogManager({
                 {post.title}
               </h3>
               <p className="text-xs text-slate-600 line-clamp-2">
-                {post.excerpt}
+                <FormattedText content={post.excerpt} mode="inline" />
               </p>
             </div>
 

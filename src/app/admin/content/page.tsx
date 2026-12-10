@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 import { asc } from "drizzle-orm";
 import { db, ensureDatabaseInitialized } from "@/db";
-import { siteContent } from "@/db/schema";
+import { siteContent, projects } from "@/db/schema";
 import { getCurrentAdmin, hasRolePermission } from "@/lib/auth";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { ContentManager } from "@/components/admin/ContentManager";
@@ -24,9 +24,12 @@ export default async function AdminContentPage() {
   ]);
 
   await ensureDatabaseInitialized();
-  const rows = canManage
-    ? await db.select().from(siteContent).orderBy(asc(siteContent.section))
-    : [];
+  const [rows, projectRows] = canManage
+    ? await Promise.all([
+        db.select().from(siteContent).orderBy(asc(siteContent.section)),
+        db.select().from(projects).orderBy(asc(projects.divisionSlug)),
+      ])
+    : [[], []];
 
   return (
     <AdminShell admin={admin}>
@@ -51,7 +54,7 @@ export default async function AdminContentPage() {
             to modify website content.
           </div>
         ) : (
-          <ContentManager items={rows} />
+          <ContentManager items={rows} initialProjects={projectRows} />
         )}
       </div>
     </AdminShell>

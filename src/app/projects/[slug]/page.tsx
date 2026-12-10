@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import { getProjectBySlug } from "@/lib/queries";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
 import { optimizeImageUrl } from "@/lib/image-utils";
+import { FormattedText } from "@/components/ui/FormattedText";
 
 export const dynamic = "force-dynamic";
 
@@ -57,9 +58,13 @@ export default async function ProjectDetailPage({
           <h1 className="font-serif text-3xl font-bold leading-tight sm:text-5xl">
             {project.title}
           </h1>
-          <p className="text-base leading-relaxed text-ivory-100/85">
-            {project.summary}
-          </p>
+          <div className="text-base leading-relaxed text-ivory-100/85">
+            <FormattedText
+              content={project.summary}
+              mode="blocks"
+              tone="inverse"
+            />
+          </div>
         </div>
       </section>
 
@@ -88,27 +93,27 @@ export default async function ProjectDetailPage({
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-700">
                 01 • Mandate Context & Challenge
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-slate-700">
-                {project.challenge}
-              </p>
+              <div className="mt-3 text-sm leading-relaxed text-slate-700">
+                <FormattedText content={project.challenge} mode="blocks" />
+              </div>
             </div>
 
             <div className="rounded-sm border border-ivory-200 bg-ivory-50 p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-700">
                 02 • Execution Methodology & Solution
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-slate-700">
-                {project.solution}
-              </p>
+              <div className="mt-3 text-sm leading-relaxed text-slate-700">
+                <FormattedText content={project.solution} mode="blocks" />
+              </div>
             </div>
 
             <div className="rounded-sm border border-ivory-200 bg-ivory-50 p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-700">
                 03 • Deliverables & Verified Outcome
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-slate-700">
-                {project.outcome}
-              </p>
+              <div className="mt-3 text-sm leading-relaxed text-slate-700">
+                <FormattedText content={project.outcome} mode="blocks" />
+              </div>
             </div>
           </div>
 

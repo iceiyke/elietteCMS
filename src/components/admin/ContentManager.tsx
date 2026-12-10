@@ -11,12 +11,17 @@ import {
   ArrowUp,
   ArrowDown,
   UserCheck,
+  ChevronDown,
+  ChevronUp,
+  FolderKanban,
 } from "lucide-react";
 import {
   DEFAULT_LEADERSHIP_NOTICE,
   parseLeadershipProfiles,
   type LeadershipProfile,
 } from "@/lib/leadership";
+import { ImageUploadField } from "@/components/admin/ImageUploadField";
+import { RichTextField } from "@/components/admin/RichTextField";
 
 interface ContentItem {
   key: string;
@@ -26,13 +31,34 @@ interface ContentItem {
   isPlaceholder: boolean;
 }
 
+interface ProjectRow {
+  id: string;
+  slug: string;
+  title: string;
+  divisionSlug: string;
+  location: string;
+  isPlaceholder: boolean;
+  summary: string;
+  challenge: string;
+  solution: string;
+  outcome: string;
+  coverImageUrl: string;
+  status: string;
+}
+
 const LEADERSHIP_KEYS = new Set([
   "about.leadership_visibility",
   "about.leadership_notice",
   "about.leadership_profiles",
 ]);
 
-export function ContentManager({ items }: { items: ContentItem[] }) {
+export function ContentManager({
+  items,
+  initialProjects = [],
+}: {
+  items: ContentItem[];
+  initialProjects?: ProjectRow[];
+}) {
   const router = useRouter();
 
   const itemMap = Object.fromEntries(items.map((i) => [i.key, i]));
@@ -74,6 +100,13 @@ export function ContentManager({ items }: { items: ContentItem[] }) {
     null
   );
   const [leadershipError, setLeadershipError] = useState<string | null>(null);
+
+  // Projects & Case Studies state
+  const [projectsList, setProjectsList] =
+    useState<ProjectRow[]>(initialProjects);
+  const [openProjectId, setOpenProjectId] = useState<string | null>(null);
+  const [savedProjectId, setSavedProjectId] = useState<string | null>(null);
+  const [savingProjectId, setSavingProjectId] = useState<string | null>(null);
 
   async function saveItem(key: string) {
     const resp = await fetch("/api/admin/content", {
@@ -154,10 +187,7 @@ export function ContentManager({ items }: { items: ContentItem[] }) {
     ]);
   }
 
-  function updateProfile(
-    id: string,
-    patch: Partial<LeadershipProfile>
-  ) {
+  function updateProfile(id: string, patch: Partial<LeadershipProfile>) {
     setProfiles((prev) =>
       prev.map((p) => (p.id === id ? { ...p, ...patch } : p))
     );
@@ -176,9 +206,45 @@ export function ContentManager({ items }: { items: ContentItem[] }) {
     setProfiles(copy);
   }
 
+  function updateProjectLocal(id: string, patch: Partial<ProjectRow>) {
+    setProjectsList((prev) =>
+      prev.map((proj) => (proj.id === id ? { ...proj, ...patch } : proj))
+    );
+  }
+
+  async function saveProject(proj: ProjectRow) {
+    setSavingProjectId(proj.id);
+    try {
+      const resp = await fetch("/api/admin/content", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          target: "project",
+          id: proj.id,
+          title: proj.title,
+          location: proj.location,
+          coverImageUrl: proj.coverImageUrl,
+          summary: proj.summary,
+          challenge: proj.challenge,
+          solution: proj.solution,
+          outcome: proj.outcome,
+          isPlaceholder: proj.isPlaceholder,
+          status: proj.status,
+        }),
+      });
+      if (resp.ok) {
+        setSavedProjectId(proj.id);
+        setTimeout(() => setSavedProjectId(null), 2500);
+        router.refresh();
+      }
+    } finally {
+      setSavingProjectId(null);
+    }
+  }
+
   return (
     <div className="space-y-8">
-      {/* Dedicated Executive Leadership & Directorate Manager */}
+      {/* 1. Dedicated Executive Leadership & Directorate Manager */}
       <div className="rounded-sm border-2 border-gold-500/50 bg-white p-6 shadow-sm space-y-6">
         <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center">
           <div>
@@ -202,9 +268,9 @@ export function ContentManager({ items }: { items: ContentItem[] }) {
               Executive Leadership &amp; Directorate Manager
             </h2>
             <p className="mt-1 text-xs text-slate-600">
-              Edit or delete individual director/leadership cards, add real
-              executive profiles, or hide/remove the entire section from the
-              public About Us page with one click.
+              Upload executive portraits, format biographies (bold, lists, line
+              breaks), delete individual cards, or hide/remove the entire
+              section from the About Us page with one click.
             </p>
           </div>
 
@@ -234,11 +300,11 @@ export function ContentManager({ items }: { items: ContentItem[] }) {
         </div>
 
         {/* Section Intro & Placeholder Banner Toggle */}
-        <div className="space-y-3">
+        <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label className="text-xs font-semibold uppercase tracking-wider text-navy-900">
+            <span className="text-xs font-semibold uppercase tracking-wider text-navy-900">
               Section Intro / Governance Statement (Optional)
-            </label>
+            </span>
             <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer">
               <input
                 type="checkbox"
@@ -250,12 +316,12 @@ export function ContentManager({ items }: { items: ContentItem[] }) {
             </label>
           </div>
 
-          <textarea
+          <RichTextField
             rows={2}
             value={leadershipNotice}
-            onChange={(e) => setLeadershipNotice(e.target.value)}
+            onChange={setLeadershipNotice}
+            allowBlocks={false}
             placeholder="Optional introductory text shown beneath the 'Executive Leadership & Directorate' heading..."
-            className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm text-navy-950"
           />
         </div>
 
@@ -268,7 +334,7 @@ export function ContentManager({ items }: { items: ContentItem[] }) {
               </h3>
               <p className="text-xs text-slate-500">
                 Uncheck &ldquo;Placeholder Card&rdquo; once you enter a verified
-                executive&apos;s name and biography.
+                executive&apos;s name, portrait, and biography.
               </p>
             </div>
 
@@ -301,15 +367,15 @@ export function ContentManager({ items }: { items: ContentItem[] }) {
             <div className="rounded-sm border border-dashed border-slate-300 bg-ivory-50/60 p-6 text-center text-xs text-slate-600">
               No individual profile cards configured. Click{" "}
               <strong>Add Executive / Director</strong> to add leadership cards,
-              or click <strong>Save Leadership Settings</strong> below to keep
-              only the section text (or hide the section completely).
+              or click <strong>Save Executive Leadership Settings</strong> below
+              to keep only the section text (or hide the section completely).
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               {profiles.map((prof, idx) => (
                 <div
                   key={prof.id}
-                  className="rounded-sm border border-slate-200 bg-ivory-50/50 p-4 space-y-3"
+                  className="rounded-sm border border-slate-200 bg-ivory-50/50 p-4 space-y-3.5"
                 >
                   <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 pb-2.5">
                     <div className="flex items-center gap-2">
@@ -384,33 +450,27 @@ export function ContentManager({ items }: { items: ContentItem[] }) {
                     </div>
                   </div>
 
-                  <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">
-                      Executive Biography / Summary
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={prof.bio}
-                      onChange={(e) =>
-                        updateProfile(prof.id, { bio: e.target.value })
-                      }
-                      placeholder="Concise verified professional background and mandate..."
-                      className="mt-1 w-full rounded-sm border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-navy-950"
-                    />
-                  </div>
+                  <RichTextField
+                    label="Executive Biography / Summary"
+                    rows={3}
+                    value={prof.bio}
+                    onChange={(val) => updateProfile(prof.id, { bio: val })}
+                    allowBlocks={false}
+                    placeholder="Concise verified professional background and mandate..."
+                  />
 
-                  <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                    <input
-                      type="text"
-                      value={prof.imageUrl || ""}
-                      onChange={(e) =>
-                        updateProfile(prof.id, { imageUrl: e.target.value })
-                      }
-                      placeholder="Optional Portrait Image URL (https://... or /images/...)"
-                      className="w-full sm:max-w-xs rounded-sm border border-slate-300 bg-white px-2.5 py-1 text-xs text-navy-950"
-                    />
+                  <ImageUploadField
+                    compact
+                    label="Portrait Photo (Upload File or Paste URL)"
+                    value={prof.imageUrl || ""}
+                    onChange={(url) =>
+                      updateProfile(prof.id, { imageUrl: url })
+                    }
+                    placeholder="Optional portrait URL or upload photo above"
+                  />
 
-                    <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer shrink-0">
+                  <div className="flex justify-end pt-1">
+                    <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={prof.isPlaceholder}
@@ -421,7 +481,7 @@ export function ContentManager({ items }: { items: ContentItem[] }) {
                         }
                         className="h-4 w-4 rounded-sm border-slate-300"
                       />
-                      <span>Placeholder Card</span>
+                      <span>Flagged as Placeholder Card</span>
                     </label>
                   </div>
                 </div>
@@ -458,7 +518,7 @@ export function ContentManager({ items }: { items: ContentItem[] }) {
         </div>
       </div>
 
-      {/* Standard Corporate Settings & Statements */}
+      {/* 2. Standard Corporate Settings & Statements */}
       <div className="space-y-5">
         {standardItems.map((item) => (
           <div
@@ -491,13 +551,13 @@ export function ContentManager({ items }: { items: ContentItem[] }) {
               </label>
             </div>
 
-            <textarea
+            <RichTextField
               rows={2}
               value={values[item.key] || ""}
-              onChange={(e) =>
-                setValues((prev) => ({ ...prev, [item.key]: e.target.value }))
+              onChange={(val) =>
+                setValues((prev) => ({ ...prev, [item.key]: val }))
               }
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm text-navy-950"
+              allowBlocks={false}
             />
 
             <div className="flex items-center gap-3">
@@ -518,6 +578,209 @@ export function ContentManager({ items }: { items: ContentItem[] }) {
           </div>
         ))}
       </div>
+
+      {/* 3. Projects & Case Studies Media & Narrative Manager */}
+      {projectsList.length > 0 && (
+        <div className="rounded-sm border border-navy-900/15 bg-white p-6 shadow-sm space-y-5">
+          <div className="border-b border-ivory-200 pb-4">
+            <div className="flex items-center gap-2 text-gold-700">
+              <FolderKanban className="h-4 w-4" />
+              <span className="text-[11px] font-semibold uppercase tracking-wider">
+                Portfolio &amp; Case Studies CMS
+              </span>
+            </div>
+            <h2 className="mt-1 font-serif text-2xl font-bold text-navy-950">
+              Projects &amp; Case Studies Images and Narratives
+            </h2>
+            <p className="mt-1 text-xs text-slate-600">
+              Upload project cover photos or edit case-study narratives with
+              bolding, lists, and line breaks.
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            {projectsList.map((proj) => {
+              const isOpen = openProjectId === proj.id;
+              return (
+                <div
+                  key={proj.id}
+                  className="rounded-sm border border-slate-200 bg-ivory-50/40"
+                >
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenProjectId(isOpen ? null : proj.id)
+                    }
+                    className="flex w-full items-center justify-between gap-4 p-4 text-left hover:bg-ivory-50"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={proj.coverImageUrl}
+                        alt={proj.title}
+                        className="h-11 w-16 shrink-0 rounded-sm object-cover border border-slate-200"
+                      />
+                      <div className="min-w-0">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-gold-700">
+                          {proj.divisionSlug.replace("-", " ")} • {proj.status}
+                        </span>
+                        <h3 className="font-serif text-lg font-bold text-navy-950 truncate">
+                          {proj.title}
+                        </h3>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-navy-950 shrink-0">
+                      <span>{isOpen ? "Close" : "Edit Image & Copy"}</span>
+                      {isOpen ? (
+                        <ChevronUp className="h-4 w-4" />
+                      ) : (
+                        <ChevronDown className="h-4 w-4" />
+                      )}
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="border-t border-slate-200 bg-white p-5 space-y-4">
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                        <div className="sm:col-span-2">
+                          <label className="block text-xs font-semibold uppercase text-navy-900">
+                            Project / Case Study Title
+                          </label>
+                          <input
+                            type="text"
+                            value={proj.title}
+                            onChange={(e) =>
+                              updateProjectLocal(proj.id, {
+                                title: e.target.value,
+                              })
+                            }
+                            className="mt-1 w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-semibold uppercase text-navy-900">
+                            Location / Corridor
+                          </label>
+                          <input
+                            type="text"
+                            value={proj.location}
+                            onChange={(e) =>
+                              updateProjectLocal(proj.id, {
+                                location: e.target.value,
+                              })
+                            }
+                            className="mt-1 w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                          />
+                        </div>
+                      </div>
+
+                      <ImageUploadField
+                        label="Project Cover Image (Upload File or Paste URL)"
+                        value={proj.coverImageUrl}
+                        onChange={(url) =>
+                          updateProjectLocal(proj.id, { coverImageUrl: url })
+                        }
+                        allowClear={false}
+                      />
+
+                      <RichTextField
+                        label="Executive Summary"
+                        rows={2}
+                        value={proj.summary}
+                        onChange={(val) =>
+                          updateProjectLocal(proj.id, { summary: val })
+                        }
+                        allowBlocks={false}
+                      />
+
+                      <RichTextField
+                        label="01 • Mandate Context & Challenge"
+                        rows={3}
+                        value={proj.challenge}
+                        onChange={(val) =>
+                          updateProjectLocal(proj.id, { challenge: val })
+                        }
+                        allowBlocks={true}
+                      />
+
+                      <RichTextField
+                        label="02 • Execution Methodology & Solution"
+                        rows={3}
+                        value={proj.solution}
+                        onChange={(val) =>
+                          updateProjectLocal(proj.id, { solution: val })
+                        }
+                        allowBlocks={true}
+                      />
+
+                      <RichTextField
+                        label="03 • Deliverables & Verified Outcome"
+                        rows={3}
+                        value={proj.outcome}
+                        onChange={(val) =>
+                          updateProjectLocal(proj.id, { outcome: val })
+                        }
+                        allowBlocks={true}
+                      />
+
+                      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                        <div className="flex flex-wrap items-center gap-4">
+                          <select
+                            value={proj.status}
+                            onChange={(e) =>
+                              updateProjectLocal(proj.id, {
+                                status: e.target.value,
+                              })
+                            }
+                            className="rounded-sm border border-slate-300 px-3 py-1.5 text-xs font-semibold text-navy-950"
+                          >
+                            <option value="PUBLISHED">PUBLISHED</option>
+                            <option value="DRAFT">DRAFT (Hidden)</option>
+                          </select>
+
+                          <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={proj.isPlaceholder}
+                              onChange={(e) =>
+                                updateProjectLocal(proj.id, {
+                                  isPlaceholder: e.target.checked,
+                                })
+                              }
+                              className="h-4 w-4 rounded-sm border-slate-300"
+                            />
+                            <span>Flagged as Framework Placeholder</span>
+                          </label>
+                        </div>
+
+                        <div className="flex items-center gap-3">
+                          {savedProjectId === proj.id && (
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
+                              <Check className="h-4 w-4" />
+                              Saved live
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            disabled={savingProjectId === proj.id}
+                            onClick={() => saveProject(proj)}
+                            className="rounded-sm bg-navy-950 px-5 py-2 text-xs font-semibold uppercase tracking-wider text-white hover:bg-navy-800 disabled:opacity-50"
+                          >
+                            {savingProjectId === proj.id
+                              ? "Saving..."
+                              : "Save Project"}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

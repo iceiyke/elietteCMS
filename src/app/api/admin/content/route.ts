@@ -68,6 +68,18 @@ export async function PATCH(request: NextRequest) {
     if (typeof body?.location === "string" && body.location.trim()) {
       updates.location = body.location.trim();
     }
+    if (typeof body?.coverImageUrl === "string" && body.coverImageUrl.trim()) {
+      updates.coverImageUrl = body.coverImageUrl.trim();
+    }
+    if (typeof body?.challenge === "string" && body.challenge.trim()) {
+      updates.challenge = body.challenge.trim();
+    }
+    if (typeof body?.solution === "string" && body.solution.trim()) {
+      updates.solution = body.solution.trim();
+    }
+    if (typeof body?.outcome === "string" && body.outcome.trim()) {
+      updates.outcome = body.outcome.trim();
+    }
     if (typeof body?.isPlaceholder === "boolean") {
       updates.isPlaceholder = body.isPlaceholder;
     }

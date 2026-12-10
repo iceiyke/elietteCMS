@@ -6,6 +6,7 @@ import { getPublishedProjects } from "@/lib/queries";
 import { DIVISION_ROUTES } from "@/lib/constants";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
 import { optimizeImageUrl } from "@/lib/image-utils";
+import { FormattedText } from "@/components/ui/FormattedText";
 
 export const metadata: Metadata = {
   title: "Projects and Case Studies",
@@ -113,9 +114,9 @@ export default async function ProjectsPage({
                       <MapPin className="h-3.5 w-3.5 text-gold-600" />
                       <span>{proj.location}</span>
                     </p>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-700">
-                      {proj.summary}
-                    </p>
+                    <div className="mt-3 text-sm leading-relaxed text-slate-700">
+                      <FormattedText content={proj.summary} mode="blocks" />
+                    </div>
                   </div>
 
                   <div className="mt-6 border-t border-ivory-200 pt-4">

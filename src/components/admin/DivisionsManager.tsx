@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
+import { ImageUploadField } from "@/components/admin/ImageUploadField";
+import { RichTextField } from "@/components/admin/RichTextField";
 
 interface DivisionRow {
   id: string;
@@ -103,28 +105,32 @@ export function DivisionsManager({
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold uppercase text-navy-900">
-                Executive Summary
-              </label>
-              <textarea
-                rows={2}
-                value={div.summary}
-                onChange={(e) => updateLocal(div.id, "summary", e.target.value)}
-                className="mt-1 w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              <ImageUploadField
+                label="Division Hero & Card Image (Upload File or Paste URL)"
+                value={div.heroImage}
+                onChange={(url) => updateLocal(div.id, "heroImage", url)}
+                allowClear={false}
+                helperText="Displayed on the Homepage division cards, /divisions overview, and the dedicated division landing page."
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold uppercase text-navy-900">
-                Detailed Mandate Overview
-              </label>
-              <textarea
-                rows={3}
+              <RichTextField
+                label="Executive Summary"
+                rows={2}
+                value={div.summary}
+                onChange={(val) => updateLocal(div.id, "summary", val)}
+                allowBlocks={false}
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <RichTextField
+                label="Detailed Mandate Overview"
+                rows={4}
                 value={div.overview}
-                onChange={(e) =>
-                  updateLocal(div.id, "overview", e.target.value)
-                }
-                className="mt-1 w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                onChange={(val) => updateLocal(div.id, "overview", val)}
+                allowBlocks={true}
               />
             </div>
           </div>

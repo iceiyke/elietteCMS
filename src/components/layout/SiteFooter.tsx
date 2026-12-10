@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { MapPin, Mail, Phone, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { DIVISION_ROUTES } from "@/lib/constants";
+import { FormattedText } from "@/components/ui/FormattedText";
 
 interface SiteFooterProps {
   contactSettings?: {
@@ -167,7 +168,13 @@ export function SiteFooter({ contactSettings }: SiteFooterProps) {
             <ul className="mt-4 space-y-3.5 text-sm text-ivory-100/80">
               <li className="flex items-start gap-3">
                 <MapPin className="h-4 w-4 text-gold-400 shrink-0 mt-1" aria-hidden="true" />
-                <span>{address}</span>
+                <span>
+                  <FormattedText
+                    content={address}
+                    mode="inline"
+                    tone="inverse"
+                  />
+                </span>
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="h-4 w-4 text-gold-400 shrink-0 mt-0.5" aria-hidden="true" />

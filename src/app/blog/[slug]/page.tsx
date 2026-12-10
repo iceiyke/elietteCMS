@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock, User, ArrowRight } from "lucide-react";
 import { getBlogPostBySlug, getRelatedBlogPosts } from "@/lib/queries";
 import { SafeMarkdown } from "@/components/blog/SafeMarkdown";
+import { FormattedText } from "@/components/ui/FormattedText";
 import { COMPANY_NAME } from "@/lib/constants";
 import { optimizeImageUrl } from "@/lib/image-utils";
 
@@ -112,9 +113,13 @@ export default async function BlogArticlePage({
             {post.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-ivory-100/85 leading-relaxed">
-            {post.excerpt}
-          </p>
+          <div className="text-base sm:text-lg text-ivory-100/85 leading-relaxed">
+            <FormattedText
+              content={post.excerpt}
+              mode="blocks"
+              tone="inverse"
+            />
+          </div>
 
           <div className="flex flex-wrap items-center gap-6 border-t border-white/15 pt-5 text-xs text-ivory-100/80">
             <div className="flex items-center gap-2">
@@ -194,7 +199,7 @@ export default async function BlogArticlePage({
                     {relPost.title}
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-slate-600 line-clamp-3">
-                    {relPost.excerpt}
+                    <FormattedText content={relPost.excerpt} mode="inline" />
                   </p>
                 </Link>
               ))}

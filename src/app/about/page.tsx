@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { getSiteSettingsMap } from "@/lib/queries";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
+import { FormattedText } from "@/components/ui/FormattedText";
 import {
   DEFAULT_LEADERSHIP_NOTICE,
   parseLeadershipProfiles,
@@ -114,7 +115,8 @@ export default async function AboutPage() {
                   <strong>CAC Registration Number:</strong> {rcNumber}
                 </p>
                 <p>
-                  <strong>Registered Address:</strong> {registeredAddress}
+                  <strong>Registered Address:</strong>{" "}
+                  <FormattedText content={registeredAddress} mode="inline" />
                 </p>
               </div>
             </div>
@@ -126,7 +128,7 @@ export default async function AboutPage() {
                   Our Mission
                 </p>
                 <p className="mt-3 font-serif text-xl leading-relaxed text-ivory-50">
-                  {mission}
+                  <FormattedText content={mission} mode="inline" tone="inverse" />
                 </p>
               </div>
 
@@ -135,7 +137,7 @@ export default async function AboutPage() {
                   Our Vision
                 </p>
                 <p className="mt-3 font-serif text-xl leading-relaxed text-navy-950">
-                  {vision}
+                  <FormattedText content={vision} mode="inline" />
                 </p>
               </div>
             </div>
@@ -215,9 +217,9 @@ export default async function AboutPage() {
                 Executive Leadership &amp; Directorate
               </h2>
               {leadershipNotice && (
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  {leadershipNotice}
-                </p>
+                <div className="mt-3 text-sm leading-relaxed text-slate-600">
+                  <FormattedText content={leadershipNotice} mode="blocks" />
+                </div>
               )}
             </div>
 
@@ -280,9 +282,9 @@ export default async function AboutPage() {
                     )}
 
                     {profile.bio && (
-                      <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                        {profile.bio}
-                      </p>
+                      <div className="mt-2 text-xs leading-relaxed text-slate-600">
+                        <FormattedText content={profile.bio} mode="blocks" />
+                      </div>
                     )}
                   </div>
                 ))}

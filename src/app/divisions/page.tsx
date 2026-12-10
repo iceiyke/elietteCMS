@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { getActiveDivisions } from "@/lib/queries";
 import { optimizeImageUrl } from "@/lib/image-utils";
+import { FormattedText } from "@/components/ui/FormattedText";
 
 export const metadata: Metadata = {
   title: "Our Business Divisions",
@@ -86,9 +87,9 @@ export default async function DivisionsOverviewPage() {
                   <p className="text-sm font-semibold text-navy-800">
                     {div.tagline}
                   </p>
-                  <p className="text-sm leading-relaxed text-slate-700">
-                    {div.overview}
-                  </p>
+                  <div className="text-sm leading-relaxed text-slate-700">
+                    <FormattedText content={div.overview} mode="blocks" />
+                  </div>
 
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 pt-2">
                     {services.map((svc, idx) => (

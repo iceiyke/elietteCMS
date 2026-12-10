@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Search, Calendar, Clock, User, ArrowRight, X } from "lucide-react";
 import { getBlogCategories, getPublishedBlogPosts } from "@/lib/queries";
 import { optimizeImageUrl } from "@/lib/image-utils";
+import { FormattedText } from "@/components/ui/FormattedText";
 
 export const metadata: Metadata = {
   title: "Blog and Insights",
@@ -198,7 +199,7 @@ export default async function BlogIndexPage({
                       </h2>
 
                       <p className="mt-2.5 text-sm leading-relaxed text-slate-600 line-clamp-3">
-                        {post.excerpt}
+                        <FormattedText content={post.excerpt} mode="inline" />
                       </p>
                     </div>
 

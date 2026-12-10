@@ -9,6 +9,7 @@ import {
 import { DivisionEnquiryForm } from "@/components/forms/DivisionEnquiryForm";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
 import { optimizeImageUrl } from "@/lib/image-utils";
+import { FormattedText } from "@/components/ui/FormattedText";
 import type { EnquiryType } from "@/lib/constants";
 
 interface ServiceItem {
@@ -100,9 +101,13 @@ export function DivisionPageTemplate({
               <p className="text-lg font-medium text-gold-300">
                 {division.tagline}
               </p>
-              <p className="text-base leading-relaxed text-ivory-100/85 max-w-2xl">
-                {division.summary}
-              </p>
+              <div className="text-base leading-relaxed text-ivory-100/85 max-w-2xl">
+                <FormattedText
+                  content={division.summary}
+                  mode="blocks"
+                  tone="inverse"
+                />
+              </div>
               <div className="flex flex-wrap gap-4 pt-2">
                 <a
                   href="#division-enquiry"
@@ -152,9 +157,9 @@ export function DivisionPageTemplate({
               <h2 className="font-serif text-3xl font-bold text-navy-950 sm:text-4xl">
                 Structured Execution Built for Domestic & International Clients
               </h2>
-              <p className="text-base leading-relaxed text-slate-700">
-                {division.overview}
-              </p>
+              <div className="text-base leading-relaxed text-slate-700">
+                <FormattedText content={division.overview} mode="blocks" />
+              </div>
               <div className="flex items-start gap-3 rounded-sm border border-ivory-200 bg-ivory-50 p-4 text-sm text-navy-900">
                 <ShieldCheck className="h-5 w-5 text-gold-600 shrink-0 mt-0.5" />
                 <p>
@@ -213,7 +218,7 @@ export function DivisionPageTemplate({
                     {svc.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {svc.description}
+                    <FormattedText content={svc.description} mode="inline" />
                   </p>
                 </div>
               </div>
@@ -261,7 +266,7 @@ export function DivisionPageTemplate({
                   {step.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {step.description}
+                  <FormattedText content={step.description} mode="inline" />
                 </p>
               </div>
             ))}
@@ -308,7 +313,7 @@ export function DivisionPageTemplate({
                     {proj.title}
                   </h3>
                   <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                    {proj.summary}
+                    <FormattedText content={proj.summary} mode="inline" />
                   </p>
                 </Link>
               ))}
