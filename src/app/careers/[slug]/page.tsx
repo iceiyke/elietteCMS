@@ -2,9 +2,17 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2, MapPin, Briefcase } from "lucide-react";
-import { getJobBySlug } from "@/lib/queries";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  MapPin,
+  Briefcase,
+} from "lucide-react";
+import { getJobBySlug, getSiteSettingsMap } from "@/lib/queries";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
+import { FormattedText } from "@/components/ui/FormattedText";
+import { cmsText } from "@/lib/cms-schema";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +36,10 @@ export default async function CareerRoleDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const job = await getJobBySlug(slug);
+  const [job, settings] = await Promise.all([
+    getJobBySlug(slug),
+    getSiteSettingsMap(),
+  ]);
   if (!job) notFound();
 
   let requirements: string[] = [];
@@ -76,22 +87,22 @@ export default async function CareerRoleDetailPage({
             />
           )}
 
-          <div>
+          <div className="space-y-4">
             <h2 className="font-serif text-2xl font-bold text-navy-950">
               Role Overview
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-700">
-              {job.summary}
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-slate-700">
-              {job.description}
-            </p>
+            <div className="text-sm leading-relaxed text-slate-700">
+              <FormattedText content={job.summary} mode="blocks" />
+            </div>
+            <div className="text-sm leading-relaxed text-slate-700">
+              <FormattedText content={job.description} mode="blocks" />
+            </div>
           </div>
 
           {requirements.length > 0 && (
             <div>
               <h2 className="font-serif text-2xl font-bold text-navy-950">
-                Key Qualifications & Competencies
+                Key Qualifications &amp; Competencies
               </h2>
               <ul className="mt-4 space-y-3">
                 {requirements.map((req, idx) => (
@@ -100,7 +111,9 @@ export default async function CareerRoleDetailPage({
                     className="flex items-start gap-3 text-sm text-slate-700"
                   >
                     <CheckCircle2 className="h-5 w-5 text-gold-600 shrink-0 mt-0.5" />
-                    <span>{req}</span>
+                    <span>
+                      <FormattedText content={req} mode="inline" />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -110,17 +123,24 @@ export default async function CareerRoleDetailPage({
           <div className="rounded-sm bg-navy-950 p-8 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <h3 className="font-serif text-2xl font-bold">
-                Register Expression of Interest
+                {cmsText(settings, "careers.detail_cta_title")}
               </h3>
               <p className="mt-1 text-sm text-ivory-100/80">
-                Submit your professional summary via our General Business Desk.
+                <FormattedText
+                  content={cmsText(settings, "careers.detail_cta_subtitle")}
+                  mode="inline"
+                  tone="inverse"
+                />
               </p>
             </div>
             <Link
               href="/contact?type=GENERAL"
               className="inline-flex items-center gap-2 rounded-sm bg-gold-500 px-6 py-3 text-sm font-semibold text-navy-950 hover:bg-gold-400"
             >
-              <span>Submit Interest</span>
+              <span>
+                {cmsText(settings, "careers.detail_cta_button") ||
+                  "Submit Interest"}
+              </span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

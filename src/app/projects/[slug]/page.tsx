@@ -3,10 +3,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
-import { getProjectBySlug } from "@/lib/queries";
+import { getProjectBySlug, getSiteSettingsMap } from "@/lib/queries";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
 import { optimizeImageUrl } from "@/lib/image-utils";
 import { FormattedText } from "@/components/ui/FormattedText";
+import { cmsText } from "@/lib/cms-schema";
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +31,10 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = await getProjectBySlug(slug);
+  const [project, settings] = await Promise.all([
+    getProjectBySlug(slug),
+    getSiteSettingsMap(),
+  ]);
   if (!project) notFound();
 
   return (
@@ -73,8 +77,8 @@ export default async function ProjectDetailPage({
           {project.isPlaceholder && (
             <PlaceholderNotice
               variant="banner"
-              label="Unfabricated Case Study Framework"
-              detail="Per Eliette Company Limited's strict corporate governance policy, no unverified customer names, engagement metrics, or outcomes are invented. Authorized administrators can replace this template with verified engagement records via the Admin Portal."
+              label={cmsText(settings, "projects.placeholder_banner_title")}
+              detail={cmsText(settings, "projects.placeholder_banner_detail")}
             />
           )}
 
@@ -91,7 +95,7 @@ export default async function ProjectDetailPage({
           <div className="grid grid-cols-1 gap-8">
             <div className="rounded-sm border border-ivory-200 bg-ivory-50 p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-700">
-                01 • Mandate Context & Challenge
+                {cmsText(settings, "projects.label_challenge")}
               </p>
               <div className="mt-3 text-sm leading-relaxed text-slate-700">
                 <FormattedText content={project.challenge} mode="blocks" />
@@ -100,7 +104,7 @@ export default async function ProjectDetailPage({
 
             <div className="rounded-sm border border-ivory-200 bg-ivory-50 p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-700">
-                02 • Execution Methodology & Solution
+                {cmsText(settings, "projects.label_solution")}
               </p>
               <div className="mt-3 text-sm leading-relaxed text-slate-700">
                 <FormattedText content={project.solution} mode="blocks" />
@@ -109,7 +113,7 @@ export default async function ProjectDetailPage({
 
             <div className="rounded-sm border border-ivory-200 bg-ivory-50 p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-700">
-                03 • Deliverables & Verified Outcome
+                {cmsText(settings, "projects.label_outcome")}
               </p>
               <div className="mt-3 text-sm leading-relaxed text-slate-700">
                 <FormattedText content={project.outcome} mode="blocks" />
@@ -120,18 +124,24 @@ export default async function ProjectDetailPage({
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-sm bg-navy-950 p-8 text-white">
             <div>
               <h2 className="font-serif text-2xl font-bold">
-                Discuss a Similar Commercial Mandate
+                {cmsText(settings, "projects.cta_title")}
               </h2>
               <p className="mt-1 text-sm text-ivory-100/80">
-                Connect directly with our division specialists through our
-                structured intake desk.
+                <FormattedText
+                  content={cmsText(settings, "projects.cta_subtitle")}
+                  mode="inline"
+                  tone="inverse"
+                />
               </p>
             </div>
             <Link
               href={`/divisions/${project.divisionSlug}#division-enquiry`}
               className="inline-flex items-center gap-2 rounded-sm bg-gold-500 px-6 py-3 text-sm font-semibold text-navy-950 hover:bg-gold-400"
             >
-              <span>Initiate Division Enquiry</span>
+              <span>
+                {cmsText(settings, "projects.cta_button") ||
+                  "Initiate Division Enquiry"}
+              </span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

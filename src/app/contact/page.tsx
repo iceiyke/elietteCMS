@@ -5,6 +5,7 @@ import { DivisionEnquiryForm } from "@/components/forms/DivisionEnquiryForm";
 import { getSiteSettingsMap } from "@/lib/queries";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
 import { FormattedText } from "@/components/ui/FormattedText";
+import { cmsText, cmsVisible } from "@/lib/cms-schema";
 import type { EnquiryType } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -62,17 +63,25 @@ export default async function ContactPage({
       <section className="bg-navy-architectural text-white py-20 lg:py-24 border-b border-gold-500/30">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
-              Client & Counterparty Intake Desk
-            </p>
-            <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
-              Contact Eliette Company Limited
-            </h1>
-            <p className="text-base leading-relaxed text-ivory-100/85">
-              Select the relevant commercial division below to submit a
-              structured enquiry, or reach our corporate desk for partnership
-              and institutional correspondence.
-            </p>
+            {cmsText(settings, "contact.hero_eyebrow") && (
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
+                {cmsText(settings, "contact.hero_eyebrow")}
+              </p>
+            )}
+            {cmsText(settings, "contact.hero_title") && (
+              <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
+                {cmsText(settings, "contact.hero_title")}
+              </h1>
+            )}
+            {cmsText(settings, "contact.hero_subtitle") && (
+              <div className="text-base leading-relaxed text-ivory-100/85">
+                <FormattedText
+                  content={cmsText(settings, "contact.hero_subtitle")}
+                  mode="blocks"
+                  tone="inverse"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -85,12 +94,16 @@ export default async function ContactPage({
             <div className="lg:col-span-4 space-y-6">
               <div className="rounded-sm border border-navy-900/15 bg-white p-7 shadow-sm space-y-6">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-600">
-                    Corporate Directory
-                  </p>
-                  <h2 className="mt-1 font-serif text-2xl font-bold text-navy-950">
-                    Direct Correspondence
-                  </h2>
+                  {cmsText(settings, "contact.dir_eyebrow") && (
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-600">
+                      {cmsText(settings, "contact.dir_eyebrow")}
+                    </p>
+                  )}
+                  {cmsText(settings, "contact.dir_title") && (
+                    <h2 className="mt-1 font-serif text-2xl font-bold text-navy-950">
+                      {cmsText(settings, "contact.dir_title")}
+                    </h2>
+                  )}
                 </div>
 
                 {hasPlaceholders && (
@@ -176,19 +189,23 @@ export default async function ContactPage({
                 </ul>
               </div>
 
-              <div className="rounded-sm border border-gold-500/35 bg-navy-950 p-7 text-white space-y-3">
-                <div className="flex items-center gap-2 text-gold-400">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="text-xs font-semibold uppercase tracking-wider">
-                    Verified Lead Persistence
-                  </span>
+              {cmsVisible(settings, "contact.security_visible") && (
+                <div className="rounded-sm border border-gold-500/35 bg-navy-950 p-7 text-white space-y-3">
+                  <div className="flex items-center gap-2 text-gold-400">
+                    <ShieldCheck className="h-5 w-5" />
+                    <span className="text-xs font-semibold uppercase tracking-wider">
+                      {cmsText(settings, "contact.security_title")}
+                    </span>
+                  </div>
+                  <div className="text-xs leading-relaxed text-ivory-100/80">
+                    <FormattedText
+                      content={cmsText(settings, "contact.security_body")}
+                      mode="blocks"
+                      tone="inverse"
+                    />
+                  </div>
                 </div>
-                <p className="text-xs leading-relaxed text-ivory-100/80">
-                  Every enquiry submitted via this portal is validated, stored
-                  in our corporate database, assigned a unique tracking code,
-                  and routed directly to our Executive Admin Portal for follow-up.
-                </p>
-              </div>
+              )}
             </div>
 
             {/* Right: Unified 5-Type Enquiry Hub */}
@@ -196,8 +213,9 @@ export default async function ContactPage({
               <DivisionEnquiryForm
                 defaultType={initialType}
                 allowTypeSwitch={true}
-                heading="Submit a Commercial or Advisory Enquiry"
-                subheading="Choose any of our five dedicated intake desks below to display fields tailored to your specific mandate."
+                eyebrow={cmsText(settings, "contact.form_eyebrow")}
+                heading={cmsText(settings, "contact.form_title")}
+                subheading={cmsText(settings, "contact.form_subtitle")}
               />
             </div>
           </div>

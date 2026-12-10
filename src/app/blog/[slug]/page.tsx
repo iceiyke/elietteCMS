@@ -3,11 +3,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock, User, ArrowRight } from "lucide-react";
-import { getBlogPostBySlug, getRelatedBlogPosts } from "@/lib/queries";
+import {
+  getBlogPostBySlug,
+  getRelatedBlogPosts,
+  getSiteSettingsMap,
+} from "@/lib/queries";
 import { SafeMarkdown } from "@/components/blog/SafeMarkdown";
 import { FormattedText } from "@/components/ui/FormattedText";
 import { COMPANY_NAME } from "@/lib/constants";
 import { optimizeImageUrl } from "@/lib/image-utils";
+import { cmsText } from "@/lib/cms-schema";
 
 export const dynamic = "force-dynamic";
 
@@ -55,7 +60,10 @@ export default async function BlogArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const record = await getBlogPostBySlug(slug);
+  const [record, settings] = await Promise.all([
+    getBlogPostBySlug(slug),
+    getSiteSettingsMap(),
+  ]);
   if (!record) notFound();
 
   const { post, category } = record;
@@ -159,9 +167,11 @@ export default async function BlogArticlePage({
           {/* Author Bio Card */}
           <div className="mt-12 rounded-sm border border-ivory-200 bg-ivory-50 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-gold-700">
-                Published By
-              </p>
+              {cmsText(settings, "blog.author_box_eyebrow") && (
+                <p className="text-xs font-semibold uppercase tracking-widest text-gold-700">
+                  {cmsText(settings, "blog.author_box_eyebrow")}
+                </p>
+              )}
               <p className="mt-1 font-serif text-xl font-bold text-navy-950">
                 {post.authorDisplayName}
               </p>
@@ -171,7 +181,10 @@ export default async function BlogArticlePage({
               href="/contact"
               className="inline-flex items-center gap-2 rounded-sm bg-navy-950 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-navy-800"
             >
-              <span>Consult Our Desk</span>
+              <span>
+                {cmsText(settings, "blog.author_cta_label") ||
+                  "Consult Our Desk"}
+              </span>
               <ArrowRight className="h-3.5 w-3.5 text-gold-400" />
             </Link>
           </div>
@@ -183,7 +196,7 @@ export default async function BlogArticlePage({
         <section className="py-16 bg-ivory-50 border-t border-ivory-200">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-navy-950 sm:text-3xl">
-              Related Insights
+              {cmsText(settings, "blog.related_title") || "Related Insights"}
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
               {related.map(({ post: relPost, category: relCat }) => (

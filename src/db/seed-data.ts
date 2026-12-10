@@ -8,6 +8,7 @@ import {
   DEFAULT_LEADERSHIP_NOTICE,
   DEFAULT_LEADERSHIP_PROFILES,
 } from "@/lib/leadership";
+import { CMS_FIELDS } from "@/lib/cms-schema";
 import {
   businessDivisions,
   siteContent,
@@ -409,6 +410,24 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
           updatedAt: now,
         },
       ])
+      .onConflictDoNothing();
+  }
+
+  // Backfill any newly added dynamic CMS keys without overwriting existing customized entries
+  const cmsSeedRows = CMS_FIELDS.map((field) => ({
+    key: field.key,
+    section: field.group,
+    label: field.label,
+    value: field.defaultValue,
+    isPlaceholder: Boolean(field.defaultIsPlaceholder),
+    updatedAt: now,
+  }));
+
+  // Insert in safe chunks of 25 for SQLite/LibSQL parameter limits
+  for (let i = 0; i < cmsSeedRows.length; i += 25) {
+    await db
+      .insert(siteContent)
+      .values(cmsSeedRows.slice(i, i + 25))
       .onConflictDoNothing();
   }
 

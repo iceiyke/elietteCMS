@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageViewTracker } from "@/components/analytics/PageViewTracker";
 import { getSiteSettingsMap } from "@/lib/queries";
 import { COMPANY_NAME, COMPANY_TAGLINE } from "@/lib/constants";
+import { cmsText } from "@/lib/cms-schema";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -45,20 +46,32 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   let contactSettings = undefined;
+  let headerSettings = undefined;
   try {
     const settings = await getSiteSettingsMap();
+    headerSettings = {
+      topbarTagline: cmsText(settings, "chrome.topbar_tagline"),
+      topbarStatus: cmsText(settings, "chrome.topbar_status"),
+      topbarCtaLabel: cmsText(settings, "chrome.topbar_cta_label"),
+      navCtaLabel: cmsText(settings, "chrome.nav_cta_label"),
+    };
     contactSettings = {
       registeredAddress:
-        settings["corporate.registered_address"]?.value ||
+        cmsText(settings, "corporate.registered_address") ||
         "Flat 11, Ayodele Ogunlolu Street. NUJ Phase 1, Arepo - Ogun State.",
       primaryEmail:
-        settings["corporate.primary_email"]?.value ||
+        cmsText(settings, "corporate.primary_email") ||
         "eliette.limited@gmail.com",
       primaryPhone:
-        settings["corporate.primary_phone"]?.value || "+2349057996556",
-      rcNumber: settings["corporate.rc_number"]?.value || "RC 1493666",
+        cmsText(settings, "corporate.primary_phone") || "+2349057996556",
+      rcNumber: cmsText(settings, "corporate.rc_number") || "RC 1493666",
       isPlaceholder:
         settings["corporate.primary_email"]?.isPlaceholder ?? false,
+      footerCtaEyebrow: cmsText(settings, "chrome.footer_cta_eyebrow"),
+      footerCtaHeading: cmsText(settings, "chrome.footer_cta_heading"),
+      footerCtaPrimary: cmsText(settings, "chrome.footer_cta_primary"),
+      footerCtaSecondary: cmsText(settings, "chrome.footer_cta_secondary"),
+      footerBrandSummary: cmsText(settings, "chrome.footer_brand_summary"),
     };
   } catch {
     // Fallback gracefully during static error views
@@ -106,7 +119,7 @@ export default async function RootLayout({
         />
 
         <PageViewTracker />
-        <SiteHeader />
+        <SiteHeader headerSettings={headerSettings} />
 
         <main id="main-content" className="flex-1">
           {children}

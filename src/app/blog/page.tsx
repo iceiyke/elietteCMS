@@ -2,9 +2,14 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Search, Calendar, Clock, User, ArrowRight, X } from "lucide-react";
-import { getBlogCategories, getPublishedBlogPosts } from "@/lib/queries";
+import {
+  getBlogCategories,
+  getPublishedBlogPosts,
+  getSiteSettingsMap,
+} from "@/lib/queries";
 import { optimizeImageUrl } from "@/lib/image-utils";
 import { FormattedText } from "@/components/ui/FormattedText";
+import { cmsText } from "@/lib/cms-schema";
 
 export const metadata: Metadata = {
   title: "Blog and Insights",
@@ -36,12 +41,13 @@ export default async function BlogIndexPage({
   const activeCategory = resolvedParams.category || "all";
   const searchQuery = resolvedParams.q?.trim() || "";
 
-  const [categories, articles] = await Promise.all([
+  const [categories, articles, settings] = await Promise.all([
     getBlogCategories(),
     getPublishedBlogPosts({
       categorySlug: activeCategory,
       query: searchQuery,
     }),
+    getSiteSettingsMap(),
   ]);
 
   return (
@@ -50,17 +56,25 @@ export default async function BlogIndexPage({
       <section className="bg-navy-architectural text-white py-20 lg:py-24 border-b border-gold-500/30">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
-              Editorial & Industry Intelligence
-            </p>
-            <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
-              Blog & Insights
-            </h1>
-            <p className="text-base leading-relaxed text-ivory-100/85">
-              Practical analysis and technical guidance across international
-              procurement, clean solar infrastructure, vehicle fleet sourcing,
-              and corporate strategy.
-            </p>
+            {cmsText(settings, "blog.hero_eyebrow") && (
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
+                {cmsText(settings, "blog.hero_eyebrow")}
+              </p>
+            )}
+            {cmsText(settings, "blog.hero_title") && (
+              <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
+                {cmsText(settings, "blog.hero_title")}
+              </h1>
+            )}
+            {cmsText(settings, "blog.hero_subtitle") && (
+              <div className="text-base leading-relaxed text-ivory-100/85">
+                <FormattedText
+                  content={cmsText(settings, "blog.hero_subtitle")}
+                  mode="blocks"
+                  tone="inverse"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -140,11 +154,13 @@ export default async function BlogIndexPage({
           {articles.length === 0 ? (
             <div className="rounded-sm border border-navy-900/15 bg-white p-12 text-center space-y-4">
               <h2 className="font-serif text-2xl font-bold text-navy-950">
-                No matching articles found
+                {cmsText(settings, "blog.empty_title")}
               </h2>
               <p className="text-sm text-slate-600 max-w-md mx-auto">
-                No published insights matched your current search or category
-                filter. Try broadening your keywords or viewing all categories.
+                <FormattedText
+                  content={cmsText(settings, "blog.empty_body")}
+                  mode="inline"
+                />
               </p>
               <div>
                 <Link

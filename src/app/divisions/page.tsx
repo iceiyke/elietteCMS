@@ -2,9 +2,10 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { getActiveDivisions } from "@/lib/queries";
+import { getActiveDivisions, getSiteSettingsMap } from "@/lib/queries";
 import { optimizeImageUrl } from "@/lib/image-utils";
 import { FormattedText } from "@/components/ui/FormattedText";
+import { cmsText } from "@/lib/cms-schema";
 
 export const metadata: Metadata = {
   title: "Our Business Divisions",
@@ -15,28 +16,44 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function DivisionsOverviewPage() {
-  const divisions = await getActiveDivisions();
+  const [divisions, settings] = await Promise.all([
+    getActiveDivisions(),
+    getSiteSettingsMap(),
+  ]);
+  const heroEyebrow = cmsText(settings, "divisions.hero_eyebrow");
+  const heroTitle = cmsText(settings, "divisions.hero_title");
+  const heroSubtitle = cmsText(settings, "divisions.hero_subtitle");
 
   return (
     <div>
       {/* Header */}
-      <section className="bg-navy-architectural text-white py-20 lg:py-28 border-b border-gold-500/30">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
-              Enterprise Architecture
-            </p>
-            <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
-              Our Business Divisions
-            </h1>
-            <p className="text-base sm:text-lg leading-relaxed text-ivory-100/85">
-              Eliette Company Limited operates four specialized commercial
-              divisions unified by centralized corporate governance, disciplined
-              due diligence, and international execution standards.
-            </p>
+      {(heroEyebrow || heroTitle || heroSubtitle) && (
+        <section className="bg-navy-architectural text-white py-20 lg:py-28 border-b border-gold-500/30">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl space-y-5">
+              {heroEyebrow && (
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
+                  {heroEyebrow}
+                </p>
+              )}
+              {heroTitle && (
+                <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
+                  {heroTitle}
+                </h1>
+              )}
+              {heroSubtitle && (
+                <div className="text-base sm:text-lg leading-relaxed text-ivory-100/85">
+                  <FormattedText
+                    content={heroSubtitle}
+                    mode="blocks"
+                    tone="inverse"
+                  />
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Divisions Detailed Alternating Stack */}
       <section className="py-16 lg:py-24 bg-white">

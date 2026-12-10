@@ -120,7 +120,44 @@ function SplitHeadline({
   );
 }
 
-export function HiggsfieldScrollHero() {
+export interface HiggsfieldHeroCopy {
+  kicker?: string;
+  b1Title?: string;
+  b1Sub?: string;
+  b2Title?: string;
+  b2Sub?: string;
+  b3Title?: string;
+  b3Sub?: string;
+  mobileSub?: string;
+  cta1?: string;
+  cta2?: string;
+}
+
+export function HiggsfieldScrollHero({ copy }: { copy?: HiggsfieldHeroCopy }) {
+  const kicker =
+    copy?.kicker !== undefined ? copy.kicker : "Strategy for African SMEs";
+  const b1Title = copy?.b1Title || "Big decisions feel foggy.";
+  const b1Sub =
+    copy?.b1Sub !== undefined
+      ? copy.b1Sub
+      : "Rising costs. A naira that will not sit still. Too many paths and no clear answer.";
+  const b2Title = copy?.b2Title || "We clear the way.";
+  const b2Sub =
+    copy?.b2Sub !== undefined
+      ? copy.b2Sub
+      : "Calm, expert guidance through the choices that shape your business.";
+  const b3Title =
+    copy?.b3Title || "One clear path to a stronger bottom line.";
+  const b3Sub =
+    copy?.b3Sub !== undefined
+      ? copy.b3Sub
+      : "Lower costs, healthier margins, and room to grow across Africa.";
+  const mobileSub =
+    copy?.mobileSub !== undefined
+      ? copy.mobileSub
+      : "Eliette helps small and medium businesses across Africa cut costs, protect margins, and make big decisions with calm, expert guidance.";
+  const cta1 = copy?.cta1 || "Book a free consultation";
+  const cta2 = copy?.cta2 || "Explore our divisions";
   const heroRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -533,47 +570,40 @@ export function HiggsfieldScrollHero() {
         <div className="higgs-veil" aria-hidden="true" />
 
         <div ref={band1Ref} className="higgs-band higgs-band-1">
-          <p className="higgs-kicker higgs-chip">Strategy for African SMEs</p>
+          {kicker && <p className="higgs-kicker higgs-chip">{kicker}</p>}
           <SplitHeadline
             as="h1"
-            text="Big decisions feel foggy."
+            text={b1Title}
             fx="blur"
             seedIndex={0}
           />
-          <p className="higgs-sub">
-            Rising costs. A naira that will not sit still. Too many paths and no
-            clear answer.
-          </p>
+          {b1Sub && <p className="higgs-sub">{b1Sub}</p>}
         </div>
 
         <div ref={band2Ref} className="higgs-band higgs-band-2">
           <SplitHeadline
             as="h2"
-            text="We clear the way."
+            text={b2Title}
             fx="part"
             seedIndex={1}
           />
-          <p className="higgs-sub">
-            Calm, expert guidance through the choices that shape your business.
-          </p>
+          {b2Sub && <p className="higgs-sub">{b2Sub}</p>}
         </div>
 
         <div ref={band3Ref} className="higgs-band higgs-band-3">
           <SplitHeadline
             as="h2"
-            text="One clear path to a stronger bottom line."
+            text={b3Title}
             fx="rise"
             seedIndex={2}
           />
-          <p className="higgs-sub higgs-stage-sub">
-            Lower costs, healthier margins, and room to grow across Africa.
-          </p>
+          {b3Sub && <p className="higgs-sub higgs-stage-sub">{b3Sub}</p>}
           <div className="higgs-row higgs-stage-cta">
             <Link className="higgs-btn higgs-btn-gold" href="/contact">
-              Book a free consultation
+              {cta1}
             </Link>
             <a className="higgs-btn higgs-btn-ghost" href="#corporate-hero">
-              Explore our divisions
+              {cta2}
             </a>
           </div>
         </div>
@@ -613,18 +643,15 @@ export function HiggsfieldScrollHero() {
       {/* Static hero for phones, tablets in portrait, and reduced motion */}
       <div className="higgs-static-hero">
         <div className="higgs-static-copy">
-          <p className="higgs-kicker higgs-chip">Strategy for African SMEs</p>
-          <h1>One clear path to a stronger bottom line.</h1>
-          <p className="higgs-sub">
-            Eliette helps small and medium businesses across Africa cut costs,
-            protect margins, and make big decisions with calm, expert guidance.
-          </p>
+          {kicker && <p className="higgs-kicker higgs-chip">{kicker}</p>}
+          <h1>{b3Title}</h1>
+          {mobileSub && <p className="higgs-sub">{mobileSub}</p>}
           <div className="higgs-row">
             <Link className="higgs-btn higgs-btn-gold" href="/contact">
-              Book a free consultation
+              {cta1}
             </Link>
             <a className="higgs-btn higgs-btn-ghost" href="#corporate-hero">
-              Explore our divisions
+              {cta2}
             </a>
           </div>
         </div>

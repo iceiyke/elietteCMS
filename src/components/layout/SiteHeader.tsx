@@ -23,7 +23,18 @@ const divisionIcons: Record<string, React.ReactNode> = {
   "import-export": <Globe className="h-4 w-4 text-gold-500" aria-hidden="true" />,
 };
 
-export function SiteHeader() {
+export interface HeaderSettingsProps {
+  topbarTagline?: string;
+  topbarStatus?: string;
+  topbarCtaLabel?: string;
+  navCtaLabel?: string;
+}
+
+export function SiteHeader({
+  headerSettings,
+}: {
+  headerSettings?: HeaderSettingsProps;
+}) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [divisionsOpen, setDivisionsOpen] = useState(false);
@@ -69,26 +80,48 @@ export function SiteHeader() {
     return pathname === href || pathname?.startsWith(`${href}/`);
   };
 
+  const topbarTagline =
+    headerSettings?.topbarTagline !== undefined
+      ? headerSettings.topbarTagline
+      : "Quality, Comfort, Integrity Every Time.";
+  const topbarStatus =
+    headerSettings?.topbarStatus !== undefined
+      ? headerSettings.topbarStatus
+      : "Operating from Nigeria • Serving International Markets";
+  const topbarCtaLabel =
+    headerSettings?.topbarCtaLabel !== undefined
+      ? headerSettings.topbarCtaLabel
+      : "Client & Partner Desk";
+  const navCtaLabel =
+    headerSettings?.navCtaLabel || "Make an Enquiry";
+  const showTopbar = Boolean(topbarTagline || topbarStatus || topbarCtaLabel);
+
   return (
     <header className="sticky top-0 z-50 border-b border-navy-800/15 bg-white/95 backdrop-blur-md">
       {/* Top Corporate Bar */}
-      <div className="bg-navy-950 text-ivory-100 border-b border-gold-500/20">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 text-xs sm:px-6 lg:px-8">
-          <p className="font-medium tracking-wide text-gold-300">
-            Quality, Comfort, Integrity Every Time.
-          </p>
-          <div className="hidden items-center gap-6 sm:flex text-ivory-100/80">
-            <span>Operating from Nigeria • Serving International Markets</span>
-            <span className="h-3 w-px bg-gold-500/30" aria-hidden="true" />
-            <Link
-              href="/contact"
-              className="font-medium text-gold-300 hover:text-white transition-colors"
-            >
-              Client & Partner Desk
-            </Link>
+      {showTopbar && (
+        <div className="bg-navy-950 text-ivory-100 border-b border-gold-500/20">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 text-xs sm:px-6 lg:px-8">
+            <p className="font-medium tracking-wide text-gold-300">
+              {topbarTagline}
+            </p>
+            <div className="hidden items-center gap-6 sm:flex text-ivory-100/80">
+              {topbarStatus && <span>{topbarStatus}</span>}
+              {topbarStatus && topbarCtaLabel && (
+                <span className="h-3 w-px bg-gold-500/30" aria-hidden="true" />
+              )}
+              {topbarCtaLabel && (
+                <Link
+                  href="/contact"
+                  className="font-medium text-gold-300 hover:text-white transition-colors"
+                >
+                  {topbarCtaLabel}
+                </Link>
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Main Navigation */}
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
@@ -213,7 +246,7 @@ export function SiteHeader() {
             href="/contact"
             className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-sm bg-navy-950 px-4 py-2.5 text-xs xl:text-[13px] font-semibold text-white shadow-sm border border-gold-500/40 hover:bg-navy-800 transition-colors"
           >
-            <span>Make an Enquiry</span>
+            <span>{navCtaLabel}</span>
             <ArrowUpRight className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />
           </Link>
         </div>

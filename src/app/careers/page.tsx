@@ -9,8 +9,10 @@ import {
   Users,
   ShieldCheck,
 } from "lucide-react";
-import { getOpenJobs } from "@/lib/queries";
+import { getOpenJobs, getSiteSettingsMap } from "@/lib/queries";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
+import { FormattedText } from "@/components/ui/FormattedText";
+import { cmsText, cmsVisible } from "@/lib/cms-schema";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -21,7 +23,29 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function CareersPage() {
-  const openJobs = await getOpenJobs();
+  const [openJobs, settings] = await Promise.all([
+    getOpenJobs(),
+    getSiteSettingsMap(),
+  ]);
+
+  const pillarsVisible = cmsVisible(settings, "careers.pillars_visible");
+  const pillars = [
+    {
+      icon: Award,
+      title: cmsText(settings, "careers.pillar1_title"),
+      body: cmsText(settings, "careers.pillar1_body"),
+    },
+    {
+      icon: Users,
+      title: cmsText(settings, "careers.pillar2_title"),
+      body: cmsText(settings, "careers.pillar2_body"),
+    },
+    {
+      icon: ShieldCheck,
+      title: cmsText(settings, "careers.pillar3_title"),
+      body: cmsText(settings, "careers.pillar3_body"),
+    },
+  ].filter((p) => p.title || p.body);
 
   return (
     <div>
@@ -29,71 +53,74 @@ export default async function CareersPage() {
       <section className="bg-navy-architectural text-white py-20 lg:py-24 border-b border-gold-500/30">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
-              Human Capital & Excellence
-            </p>
-            <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
-              Careers at Eliette Company Limited
-            </h1>
-            <p className="text-base leading-relaxed text-ivory-100/85">
-              We value analytical rigor, operational discipline, ethical
-              integrity, and an international mindset across our trading,
-              automobile, solar engineering, and consultancy teams.
-            </p>
+            {cmsText(settings, "careers.hero_eyebrow") && (
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
+                {cmsText(settings, "careers.hero_eyebrow")}
+              </p>
+            )}
+            {cmsText(settings, "careers.hero_title") && (
+              <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
+                {cmsText(settings, "careers.hero_title")}
+              </h1>
+            )}
+            {cmsText(settings, "careers.hero_subtitle") && (
+              <div className="text-base leading-relaxed text-ivory-100/85">
+                <FormattedText
+                  content={cmsText(settings, "careers.hero_subtitle")}
+                  mode="blocks"
+                  tone="inverse"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
 
       {/* Workplace Culture Pillars */}
-      <section className="py-16 bg-white border-b border-ivory-200">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            <div className="rounded-sm border border-navy-900/12 bg-ivory-50 p-7">
-              <Award className="h-6 w-6 text-gold-600" />
-              <h2 className="mt-4 font-serif text-xl font-bold text-navy-950">
-                High-Standard Execution
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Work alongside professionals committed to international
-                documentation, technical precision, and client trust.
-              </p>
-            </div>
-
-            <div className="rounded-sm border border-navy-900/12 bg-ivory-50 p-7">
-              <Users className="h-6 w-6 text-gold-600" />
-              <h2 className="mt-4 font-serif text-xl font-bold text-navy-950">
-                Multi-Sector Exposure
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Contribute to cross-functional initiatives spanning clean energy,
-                mobility, cross-border trade, and executive advisory.
-              </p>
-            </div>
-
-            <div className="rounded-sm border border-navy-900/12 bg-ivory-50 p-7">
-              <ShieldCheck className="h-6 w-6 text-gold-600" />
-              <h2 className="mt-4 font-serif text-xl font-bold text-navy-950">
-                Merit & Equal Opportunity
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Hiring and advancement decisions are governed strictly by
-                competence, integrity, and measurable contribution.
-              </p>
+      {pillarsVisible && pillars.length > 0 && (
+        <section className="py-16 bg-white border-b border-ivory-200">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+              {pillars.map((pillar, idx) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="rounded-sm border border-navy-900/12 bg-ivory-50 p-7"
+                  >
+                    <Icon className="h-6 w-6 text-gold-600" />
+                    {pillar.title && (
+                      <h2 className="mt-4 font-serif text-xl font-bold text-navy-950">
+                        {pillar.title}
+                      </h2>
+                    )}
+                    {pillar.body && (
+                      <div className="mt-2 text-sm leading-relaxed text-slate-600">
+                        <FormattedText content={pillar.body} mode="blocks" />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Role Listings */}
       <section className="py-16 lg:py-24 bg-ivory-50">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
-              Requisitions & Talent Pool
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-navy-950">
-              Open Roles & Talent Pool Specifications
-            </h2>
+            {cmsText(settings, "careers.roles_eyebrow") && (
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+                {cmsText(settings, "careers.roles_eyebrow")}
+              </p>
+            )}
+            {cmsText(settings, "careers.roles_title") && (
+              <h2 className="mt-2 font-serif text-3xl font-bold text-navy-950">
+                {cmsText(settings, "careers.roles_title")}
+              </h2>
+            )}
           </div>
 
           <div className="space-y-5">
@@ -142,9 +169,9 @@ export default async function CareersPage() {
                   </Link>
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-slate-700">
-                  {job.summary}
-                </p>
+                <div className="mt-4 text-sm leading-relaxed text-slate-700">
+                  <FormattedText content={job.summary} mode="blocks" />
+                </div>
               </div>
             ))}
           </div>

@@ -10,6 +10,7 @@ import { DivisionEnquiryForm } from "@/components/forms/DivisionEnquiryForm";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
 import { optimizeImageUrl } from "@/lib/image-utils";
 import { FormattedText } from "@/components/ui/FormattedText";
+import { cmsText, type SiteSettingsLike } from "@/lib/cms-schema";
 import type { EnquiryType } from "@/lib/constants";
 
 interface ServiceItem {
@@ -48,6 +49,7 @@ interface DivisionPageTemplateProps {
     location: string;
     isPlaceholder: boolean;
   }[];
+  settings?: SiteSettingsLike;
 }
 
 export function DivisionPageTemplate({
@@ -56,6 +58,7 @@ export function DivisionPageTemplate({
   strategicHighlights,
   specialCallout,
   relatedProjects,
+  settings = {},
 }: DivisionPageTemplateProps) {
   let services: ServiceItem[] = [];
   let processSteps: ProcessStep[] = [];
@@ -92,9 +95,11 @@ export function DivisionPageTemplate({
 
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
-                Eliette Operating Division
-              </p>
+              {cmsText(settings, "divisions.page_eyebrow") && (
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
+                  {cmsText(settings, "divisions.page_eyebrow")}
+                </p>
+              )}
               <h1 className="font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">
                 {division.name}
               </h1>
@@ -151,23 +156,36 @@ export function DivisionPageTemplate({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6 space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
-                Division Mandate
-              </p>
-              <h2 className="font-serif text-3xl font-bold text-navy-950 sm:text-4xl">
-                Structured Execution Built for Domestic & International Clients
-              </h2>
+              {cmsText(settings, "divisions.mandate_eyebrow") && (
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+                  {cmsText(settings, "divisions.mandate_eyebrow")}
+                </p>
+              )}
+              {cmsText(settings, "divisions.mandate_title") && (
+                <h2 className="font-serif text-3xl font-bold text-navy-950 sm:text-4xl">
+                  <FormattedText
+                    content={cmsText(settings, "divisions.mandate_title")}
+                    mode="inline"
+                  />
+                </h2>
+              )}
               <div className="text-base leading-relaxed text-slate-700">
                 <FormattedText content={division.overview} mode="blocks" />
               </div>
-              <div className="flex items-start gap-3 rounded-sm border border-ivory-200 bg-ivory-50 p-4 text-sm text-navy-900">
-                <ShieldCheck className="h-5 w-5 text-gold-600 shrink-0 mt-0.5" />
-                <p>
-                  Every engagement is scoped transparently in writing with clear
-                  commercial terms, technical specifications, and compliance
-                  accountability.
-                </p>
-              </div>
+              {cmsText(settings, "divisions.mandate_compliance_note") && (
+                <div className="flex items-start gap-3 rounded-sm border border-ivory-200 bg-ivory-50 p-4 text-sm text-navy-900">
+                  <ShieldCheck className="h-5 w-5 text-gold-600 shrink-0 mt-0.5" />
+                  <p>
+                    <FormattedText
+                      content={cmsText(
+                        settings,
+                        "divisions.mandate_compliance_note"
+                      )}
+                      mode="inline"
+                    />
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -182,9 +200,9 @@ export function DivisionPageTemplate({
                   <h3 className="mt-2 font-serif text-xl font-bold text-navy-950">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {item.detail}
-                  </p>
+                  <div className="mt-2 text-sm leading-relaxed text-slate-600">
+                    <FormattedText content={item.detail} mode="blocks" />
+                  </div>
                 </div>
               ))}
             </div>
@@ -196,12 +214,16 @@ export function DivisionPageTemplate({
       <section className="py-16 lg:py-24 bg-ivory-50 border-y border-ivory-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
-              Core Capabilities
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-navy-950 sm:text-4xl">
-              Specialized Services & Deliverables
-            </h2>
+            {cmsText(settings, "divisions.services_eyebrow") && (
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+                {cmsText(settings, "divisions.services_eyebrow")}
+              </p>
+            )}
+            {cmsText(settings, "divisions.services_title") && (
+              <h2 className="mt-2 font-serif text-3xl font-bold text-navy-950 sm:text-4xl">
+                {cmsText(settings, "divisions.services_title")}
+              </h2>
+            )}
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -227,15 +249,25 @@ export function DivisionPageTemplate({
 
           {specialCallout && (
             <div className="mt-10 rounded-sm border border-gold-500/40 bg-navy-950 p-8 text-white">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
-                {specialCallout.eyebrow}
-              </p>
-              <h3 className="mt-2 font-serif text-2xl font-bold text-white">
-                {specialCallout.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ivory-100/85 max-w-3xl">
-                {specialCallout.description}
-              </p>
+              {specialCallout.eyebrow && (
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
+                  {specialCallout.eyebrow}
+                </p>
+              )}
+              {specialCallout.title && (
+                <h3 className="mt-2 font-serif text-2xl font-bold text-white">
+                  {specialCallout.title}
+                </h3>
+              )}
+              {specialCallout.description && (
+                <div className="mt-2 text-sm leading-relaxed text-ivory-100/85 max-w-3xl">
+                  <FormattedText
+                    content={specialCallout.description}
+                    mode="blocks"
+                    tone="inverse"
+                  />
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -245,12 +277,16 @@ export function DivisionPageTemplate({
       <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
-              Engagement Governance
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-navy-950 sm:text-4xl">
-              Our Four-Stage Execution Protocol
-            </h2>
+            {cmsText(settings, "divisions.process_eyebrow") && (
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+                {cmsText(settings, "divisions.process_eyebrow")}
+              </p>
+            )}
+            {cmsText(settings, "divisions.process_title") && (
+              <h2 className="mt-2 font-serif text-3xl font-bold text-navy-950 sm:text-4xl">
+                {cmsText(settings, "divisions.process_title")}
+              </h2>
+            )}
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -280,12 +316,16 @@ export function DivisionPageTemplate({
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
-                  Portfolio Documentation
-                </p>
-                <h2 className="mt-1 font-serif text-2xl font-bold text-navy-950 sm:text-3xl">
-                  Division Case Study Frameworks
-                </h2>
+                {cmsText(settings, "divisions.projects_eyebrow") && (
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+                    {cmsText(settings, "divisions.projects_eyebrow")}
+                  </p>
+                )}
+                {cmsText(settings, "divisions.projects_title") && (
+                  <h2 className="mt-1 font-serif text-2xl font-bold text-navy-950 sm:text-3xl">
+                    {cmsText(settings, "divisions.projects_title")}
+                  </h2>
+                )}
               </div>
               <Link
                 href="/projects"

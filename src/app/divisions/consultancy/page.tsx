@@ -2,7 +2,12 @@ import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DivisionPageTemplate } from "@/components/divisions/DivisionPageTemplate";
-import { getDivisionBySlug, getPublishedProjects } from "@/lib/queries";
+import {
+  getDivisionBySlug,
+  getPublishedProjects,
+  getSiteSettingsMap,
+} from "@/lib/queries";
+import { parseDivisionExtras } from "@/lib/cms-schema";
 
 export const metadata: Metadata = {
   title: "Consultancy Services — Business Strategy & Executive Advisory",
@@ -13,46 +18,23 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function ConsultancyDivisionPage() {
-  const [division, relatedProjects] = await Promise.all([
+  const [division, relatedProjects, settings] = await Promise.all([
     getDivisionBySlug("consultancy"),
     getPublishedProjects("consultancy"),
+    getSiteSettingsMap(),
   ]);
 
   if (!division) notFound();
+  const { highlights, callout } = parseDivisionExtras(settings, "consultancy");
 
   return (
     <DivisionPageTemplate
       division={division}
       enquiryType="CONSULTANCY"
-      strategicHighlights={[
-        {
-          title: "Local & Global Context",
-          detail:
-            "Grounded understanding of Nigerian commercial realities paired with international governance expectations.",
-        },
-        {
-          title: "Decision-Grade Analysis",
-          detail:
-            "Structured feasibility assessments, risk matrices, and practical operating models built for implementation.",
-        },
-        {
-          title: "Operational Discipline",
-          detail:
-            "Internal controls, vendor governance, and process redesign that protect margins as enterprises scale.",
-        },
-        {
-          title: "Cross-Border Readiness",
-          detail:
-            "Preparing domestic companies for international trade partnerships and guiding foreign entrants into Nigeria.",
-        },
-      ]}
-      specialCallout={{
-        eyebrow: "Executive Advisory Practice",
-        title: "Practical Strategy Anchored in Commercial Reality",
-        description:
-          "Our advisory engagements focus on measurable operational clarity—helping founders, boards, and international investors structure resilient enterprises.",
-      }}
+      strategicHighlights={highlights}
+      specialCallout={callout.visible ? callout : undefined}
       relatedProjects={relatedProjects}
+      settings={settings}
     />
   );
 }

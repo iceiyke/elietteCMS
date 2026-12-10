@@ -2,11 +2,12 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
-import { getPublishedProjects } from "@/lib/queries";
+import { getPublishedProjects, getSiteSettingsMap } from "@/lib/queries";
 import { DIVISION_ROUTES } from "@/lib/constants";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderBadge";
 import { optimizeImageUrl } from "@/lib/image-utils";
 import { FormattedText } from "@/components/ui/FormattedText";
+import { cmsText } from "@/lib/cms-schema";
 
 export const metadata: Metadata = {
   title: "Projects and Case Studies",
@@ -23,7 +24,10 @@ export default async function ProjectsPage({
 }) {
   const resolvedParams = await searchParams;
   const activeDivision = resolvedParams.division || "all";
-  const projectList = await getPublishedProjects(activeDivision);
+  const [projectList, settings] = await Promise.all([
+    getPublishedProjects(activeDivision),
+    getSiteSettingsMap(),
+  ]);
 
   return (
     <div>
@@ -31,18 +35,25 @@ export default async function ProjectsPage({
       <section className="bg-navy-architectural text-white py-20 lg:py-24 border-b border-gold-500/30">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
-              Mandate Portfolio & Documentation
-            </p>
-            <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
-              Projects & Case Studies
-            </h1>
-            <p className="text-base leading-relaxed text-ivory-100/85">
-              A transparent repository of our engagement methodology across
-              operating divisions. In strict compliance with our corporate
-              integrity policy, template records are clearly badged until
-              verified client engagements receive formal publication sign-off.
-            </p>
+            {cmsText(settings, "projects.hero_eyebrow") && (
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
+                {cmsText(settings, "projects.hero_eyebrow")}
+              </p>
+            )}
+            {cmsText(settings, "projects.hero_title") && (
+              <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
+                {cmsText(settings, "projects.hero_title")}
+              </h1>
+            )}
+            {cmsText(settings, "projects.hero_subtitle") && (
+              <div className="text-base leading-relaxed text-ivory-100/85">
+                <FormattedText
+                  content={cmsText(settings, "projects.hero_subtitle")}
+                  mode="blocks"
+                  tone="inverse"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>

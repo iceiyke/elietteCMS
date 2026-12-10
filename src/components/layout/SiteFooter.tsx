@@ -15,6 +15,11 @@ interface SiteFooterProps {
     primaryPhone: string;
     rcNumber: string;
     isPlaceholder: boolean;
+    footerCtaEyebrow?: string;
+    footerCtaHeading?: string;
+    footerCtaPrimary?: string;
+    footerCtaSecondary?: string;
+    footerBrandSummary?: string;
   };
 }
 
@@ -36,36 +41,57 @@ export function SiteFooter({ contactSettings }: SiteFooterProps) {
   const isPhoneLive = !phone.includes("Placeholder") && cleanDigits.length >= 10;
   const isEmailLive = !email.includes("Placeholder") && email.includes("@");
 
+  const ctaEyebrow =
+    contactSettings?.footerCtaEyebrow !== undefined
+      ? contactSettings.footerCtaEyebrow
+      : "International Commercial Desk";
+  const ctaHeading =
+    contactSettings?.footerCtaHeading !== undefined
+      ? contactSettings.footerCtaHeading
+      : "Ready to initiate a sourcing, advisory, solar, or trade mandate?";
+  const ctaPrimary =
+    contactSettings?.footerCtaPrimary || "Submit Formal Enquiry";
+  const ctaSecondary =
+    contactSettings?.footerCtaSecondary || "Explore Business Divisions";
+  const brandSummary =
+    contactSettings?.footerBrandSummary !== undefined
+      ? contactSettings.footerBrandSummary
+      : "An international trading, technology, automobile, and business-consultancy enterprise operating from Nigeria with structured capabilities built for regional and global commercial markets.";
+
   return (
     <footer className="bg-navy-950 text-ivory-100 border-t border-gold-500/30">
       {/* Upper CTA Band */}
-      <div className="border-b border-white/10 bg-navy-900/50">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:px-8">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
-              International Commercial Desk
-            </p>
-            <h2 className="mt-1 font-serif text-2xl font-semibold text-white sm:text-3xl">
-              Ready to initiate a sourcing, advisory, solar, or trade mandate?
-            </h2>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-sm bg-gold-500 px-6 py-3 text-sm font-semibold text-navy-950 hover:bg-gold-400 transition-colors"
-            >
-              <span>Submit Formal Enquiry</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/divisions"
-              className="inline-flex items-center gap-2 rounded-sm border border-gold-500/40 bg-transparent px-6 py-3 text-sm font-semibold text-white hover:bg-white/5 transition-colors"
-            >
-              Explore Business Divisions
-            </Link>
+      {ctaHeading && (
+        <div className="border-b border-white/10 bg-navy-900/50">
+          <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+            <div>
+              {ctaEyebrow && (
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
+                  {ctaEyebrow}
+                </p>
+              )}
+              <h2 className="mt-1 font-serif text-2xl font-semibold text-white sm:text-3xl">
+                <FormattedText content={ctaHeading} mode="inline" tone="inverse" />
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-sm bg-gold-500 px-6 py-3 text-sm font-semibold text-navy-950 hover:bg-gold-400 transition-colors"
+              >
+                <span>{ctaPrimary}</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/divisions"
+                className="inline-flex items-center gap-2 rounded-sm border border-gold-500/40 bg-transparent px-6 py-3 text-sm font-semibold text-white hover:bg-white/5 transition-colors"
+              >
+                {ctaSecondary}
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Main Footer Columns */}
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -73,11 +99,11 @@ export function SiteFooter({ contactSettings }: SiteFooterProps) {
           {/* Column 1: Brand & Positioning */}
           <div className="lg:col-span-4 space-y-5">
             <BrandLogo variant="dark" showTagline />
-            <p className="text-sm leading-relaxed text-ivory-100/75 max-w-sm">
-              An international trading, technology, automobile, and business-consultancy
-              enterprise operating from Nigeria with structured capabilities built for
-              regional and global commercial markets.
-            </p>
+            {brandSummary && (
+              <p className="text-sm leading-relaxed text-ivory-100/75 max-w-sm">
+                <FormattedText content={brandSummary} mode="inline" tone="inverse" />
+              </p>
+            )}
             <div className="inline-flex items-center gap-2 rounded-sm border border-gold-500/25 bg-navy-900/80 px-3 py-1.5 text-xs text-gold-300">
               <ShieldCheck className="h-4 w-4 text-gold-400 shrink-0" aria-hidden="true" />
               <span>Registration: {rcNumber}</span>

@@ -14,6 +14,7 @@ import type { EnquiryType } from "@/lib/constants";
 interface DivisionEnquiryFormProps {
   defaultType?: EnquiryType;
   allowTypeSwitch?: boolean;
+  eyebrow?: string;
   heading?: string;
   subheading?: string;
 }
@@ -29,6 +30,7 @@ const ENQUIRY_TYPE_LABELS: Record<EnquiryType, string> = {
 export function DivisionEnquiryForm({
   defaultType = "GENERAL",
   allowTypeSwitch = false,
+  eyebrow,
   heading,
   subheading,
 }: DivisionEnquiryFormProps) {
@@ -196,7 +198,7 @@ export function DivisionEnquiryForm({
     <div className="rounded-sm border border-navy-900/15 bg-white p-6 shadow-md sm:p-8 lg:p-10">
       <div className="mb-6 border-b border-ivory-200 pb-5">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-600">
-          Structured Commercial Intake
+          {eyebrow !== undefined ? eyebrow : "Structured Commercial Intake"}
         </p>
         <h3 className="mt-1 font-serif text-2xl font-bold text-navy-950 sm:text-3xl">
           {heading || ENQUIRY_TYPE_LABELS[enquiryType]}

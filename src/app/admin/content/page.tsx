@@ -1,16 +1,21 @@
 import React from "react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { asc } from "drizzle-orm";
+import { db, ensureDatabaseInitialized } from "@/db";
+import {
+  siteContent,
+  projects,
+  jobs,
+  businessDivisions,
+} from "@/db/schema";
+import { getCurrentAdmin, hasRolePermission } from "@/lib/auth";
+import { AdminShell } from "@/components/admin/AdminShell";
+import { ContentManager } from "@/components/admin/ContentManager";
 
 export const metadata: Metadata = {
   title: "Website Content Manager — Admin Portal",
 };
-import { asc } from "drizzle-orm";
-import { db, ensureDatabaseInitialized } from "@/db";
-import { siteContent, projects } from "@/db/schema";
-import { getCurrentAdmin, hasRolePermission } from "@/lib/auth";
-import { AdminShell } from "@/components/admin/AdminShell";
-import { ContentManager } from "@/components/admin/ContentManager";
 
 export const dynamic = "force-dynamic";
 
@@ -24,27 +29,32 @@ export default async function AdminContentPage() {
   ]);
 
   await ensureDatabaseInitialized();
-  const [rows, projectRows] = canManage
+  const [rows, divisionRows, projectRows, jobRows] = canManage
     ? await Promise.all([
         db.select().from(siteContent).orderBy(asc(siteContent.section)),
+        db
+          .select()
+          .from(businessDivisions)
+          .orderBy(asc(businessDivisions.sortOrder)),
         db.select().from(projects).orderBy(asc(projects.divisionSlug)),
+        db.select().from(jobs).orderBy(asc(jobs.title)),
       ])
-    : [[], []];
+    : [[], [], [], []];
 
   return (
     <AdminShell admin={admin}>
       <div className="space-y-6">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-600">
-            Centralized Corporate CMS
+            100% Dynamic Enterprise CMS
           </p>
           <h1 className="mt-1 font-serif text-3xl font-bold text-navy-950">
-            Website Content & Placeholder Governance
+            Website Content &amp; Section Manager
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Replace placeholder registration numbers, registered addresses,
-            executive contact details, and corporate statements as verified
-            records arrive.
+            Edit, format, toggle visibility, upload images, or clear any text
+            block across every page of the Eliette Company Limited website—zero
+            hardcoded static copy.
           </p>
         </div>
 
@@ -54,7 +64,12 @@ export default async function AdminContentPage() {
             to modify website content.
           </div>
         ) : (
-          <ContentManager items={rows} initialProjects={projectRows} />
+          <ContentManager
+            items={rows}
+            initialDivisions={divisionRows}
+            initialProjects={projectRows}
+            initialJobs={jobRows}
+          />
         )}
       </div>
     </AdminShell>

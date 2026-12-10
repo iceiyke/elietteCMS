@@ -16,6 +16,7 @@ import {
   DEFAULT_LEADERSHIP_NOTICE,
   parseLeadershipProfiles,
 } from "@/lib/leadership";
+import { cmsText, cmsVisible } from "@/lib/cms-schema";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -28,19 +29,58 @@ export const dynamic = "force-dynamic";
 export default async function AboutPage() {
   const settings = await getSiteSettingsMap();
 
-  const mission =
-    settings["about.mission_statement"]?.value ||
-    "To deliver dependable international trading, advanced solar energy, automobile sourcing, and executive business advisory solutions anchored on uncompromising quality, client comfort, and commercial integrity.";
-  const vision =
-    settings["about.vision_statement"]?.value ||
-    "To stand as a trusted African corporate enterprise recognized across international markets for disciplined execution, technological competence, and enduring commercial partnerships.";
-  const rcNumber =
-    settings["corporate.rc_number"]?.value || "RC 1493666";
+  const heroEyebrow = cmsText(settings, "about.hero_eyebrow");
+  const heroTitle = cmsText(settings, "about.hero_title");
+  const heroSubtitle = cmsText(settings, "about.hero_subtitle");
+
+  const whoEyebrow = cmsText(settings, "about.who_eyebrow");
+  const whoTitle = cmsText(settings, "about.who_title");
+  const whoBody = cmsText(settings, "about.who_body");
+
+  const registryVisible = cmsVisible(settings, "about.registry_visible");
+  const registryTitle = cmsText(settings, "about.registry_title");
+  const registryEntity = cmsText(settings, "about.registry_entity_name");
+  const registryJurisdiction = cmsText(settings, "about.registry_jurisdiction");
+  const rcNumber = cmsText(settings, "corporate.rc_number") || "RC 1493666";
   const registeredAddress =
-    settings["corporate.registered_address"]?.value ||
+    cmsText(settings, "corporate.registered_address") ||
     "Flat 11, Ayodele Ogunlolu Street. NUJ Phase 1, Arepo - Ogun State.";
+
+  const missionEyebrow = cmsText(settings, "about.mission_eyebrow");
+  const mission = cmsText(settings, "about.mission_statement");
+  const visionEyebrow = cmsText(settings, "about.vision_eyebrow");
+  const vision = cmsText(settings, "about.vision_statement");
+
+  const valuesVisible = cmsVisible(settings, "about.values_visible");
+  const valuesEyebrow = cmsText(settings, "about.values_eyebrow");
+  const valuesTitle = cmsText(settings, "about.values_title");
+  const valueCards = [
+    {
+      icon: Sparkles,
+      title: cmsText(settings, "about.value1_title"),
+      body: cmsText(settings, "about.value1_body"),
+    },
+    {
+      icon: ShieldCheck,
+      title: cmsText(settings, "about.value2_title"),
+      body: cmsText(settings, "about.value2_body"),
+    },
+    {
+      icon: Scale,
+      title: cmsText(settings, "about.value3_title"),
+      body: cmsText(settings, "about.value3_body"),
+    },
+    {
+      icon: Globe2,
+      title: cmsText(settings, "about.value4_title"),
+      body: cmsText(settings, "about.value4_body"),
+    },
+  ].filter((c) => c.title || c.body);
+
   const isLeadershipVisible =
     settings["about.leadership_visibility"]?.value !== "HIDDEN";
+  const leadershipEyebrow = cmsText(settings, "about.leadership_eyebrow");
+  const leadershipHeading = cmsText(settings, "about.leadership_heading");
   const leadershipNotice = settings["about.leadership_notice"]
     ? settings["about.leadership_notice"].value
     : DEFAULT_LEADERSHIP_NOTICE;
@@ -50,172 +90,195 @@ export default async function AboutPage() {
     settings["about.leadership_profiles"]?.value
   );
 
+  const ctaPrimaryLabel =
+    cmsText(settings, "about.cta_primary_label") ||
+    "Review Our Four Business Divisions";
+  const ctaSecondaryLabel =
+    cmsText(settings, "about.cta_secondary_label") || "Contact Corporate Desk";
+
   return (
     <div>
-      {/* Header Hero */}
-      <section className="bg-navy-architectural text-white py-20 lg:py-28 border-b border-gold-500/30">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
-              Corporate Profile & Governance
-            </p>
-            <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
-              Nigerian Foundations. International Commercial Standards.
-            </h1>
-            <p className="text-base sm:text-lg leading-relaxed text-ivory-100/85">
-              Eliette Company Limited is a multi-divisional enterprise operating
-              across automobile sourcing, strategic business consultancy,
-              advanced solar energy infrastructure, and international trade &
-              procurement.
-            </p>
+      {/* Header Hero (Corporate Profile & Governance) */}
+      {(heroEyebrow || heroTitle || heroSubtitle) && (
+        <section className="bg-navy-architectural text-white py-20 lg:py-28 border-b border-gold-500/30">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl space-y-5">
+              {heroEyebrow && (
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
+                  {heroEyebrow}
+                </p>
+              )}
+              {heroTitle && (
+                <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
+                  <FormattedText content={heroTitle} mode="inline" tone="inverse" />
+                </h1>
+              )}
+              {heroSubtitle && (
+                <div className="text-base sm:text-lg leading-relaxed text-ivory-100/85">
+                  <FormattedText
+                    content={heroSubtitle}
+                    mode="blocks"
+                    tone="inverse"
+                  />
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Positioning & Corporate Identity */}
       <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
-                Who We Are
-              </p>
-              <h2 className="font-serif text-3xl font-bold text-navy-950 sm:text-4xl">
-                Purpose-Built for High-Trust Commercial Execution
-              </h2>
-              <p className="text-base leading-relaxed text-slate-700">
-                Operating from Nigeria with clear ambitions to serve regional and
-                international markets, Eliette Company Limited was structured to
-                bridge a critical gap in cross-border and domestic commerce: the
-                need for a disciplined, transparent, and technologically
-                competent corporate partner.
-              </p>
-              <p className="text-base leading-relaxed text-slate-700">
-                Guided by our enduring mandate—
-                <strong className="text-navy-950">
-                  &ldquo;Quality, Comfort, Integrity Every Time.&rdquo;
-                </strong>
-                —we bring structured documentation, thorough technical
-                due diligence, and executive accountability to every division in
-                our portfolio.
-              </p>
+              {whoEyebrow && (
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+                  {whoEyebrow}
+                </p>
+              )}
+              {whoTitle && (
+                <h2 className="font-serif text-3xl font-bold text-navy-950 sm:text-4xl">
+                  <FormattedText content={whoTitle} mode="inline" />
+                </h2>
+              )}
+              {whoBody && (
+                <div className="text-base leading-relaxed text-slate-700">
+                  <FormattedText content={whoBody} mode="blocks" />
+                </div>
+              )}
 
-              <div className="rounded-sm border border-ivory-200 bg-ivory-50 p-5 text-sm text-navy-900 space-y-2">
-                <p className="font-semibold uppercase tracking-wider text-xs text-gold-700">
-                  Corporate Registry & Statutory Disclosure
-                </p>
-                <p>
-                  <strong>Legal Entity:</strong> Eliette Company Limited
-                </p>
-                <p>
-                  <strong>Jurisdiction of Operation:</strong> Federal Republic of
-                  Nigeria (Serving Domestic & International Markets)
-                </p>
-                <p>
-                  <strong>CAC Registration Number:</strong> {rcNumber}
-                </p>
-                <p>
-                  <strong>Registered Address:</strong>{" "}
-                  <FormattedText content={registeredAddress} mode="inline" />
-                </p>
-              </div>
+              {registryVisible && (
+                <div className="rounded-sm border border-ivory-200 bg-ivory-50 p-5 text-sm text-navy-900 space-y-2">
+                  {registryTitle && (
+                    <p className="font-semibold uppercase tracking-wider text-xs text-gold-700">
+                      {registryTitle}
+                    </p>
+                  )}
+                  {registryEntity && (
+                    <p>
+                      <strong>Legal Entity:</strong> {registryEntity}
+                    </p>
+                  )}
+                  {registryJurisdiction && (
+                    <p>
+                      <strong>Jurisdiction of Operation:</strong>{" "}
+                      <FormattedText
+                        content={registryJurisdiction}
+                        mode="inline"
+                      />
+                    </p>
+                  )}
+                  {rcNumber && (
+                    <p>
+                      <strong>CAC Registration Number:</strong> {rcNumber}
+                    </p>
+                  )}
+                  {registeredAddress && (
+                    <p>
+                      <strong>Registered Address:</strong>{" "}
+                      <FormattedText content={registeredAddress} mode="inline" />
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Mission & Vision Cards */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-sm border border-gold-500/40 bg-navy-950 p-8 text-white shadow-lg">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
-                  Our Mission
-                </p>
-                <p className="mt-3 font-serif text-xl leading-relaxed text-ivory-50">
-                  <FormattedText content={mission} mode="inline" tone="inverse" />
-                </p>
-              </div>
+              {mission && (
+                <div className="rounded-sm border border-gold-500/40 bg-navy-950 p-8 text-white shadow-lg">
+                  {missionEyebrow && (
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
+                      {missionEyebrow}
+                    </p>
+                  )}
+                  <p className="mt-3 font-serif text-xl leading-relaxed text-ivory-50">
+                    <FormattedText
+                      content={mission}
+                      mode="inline"
+                      tone="inverse"
+                    />
+                  </p>
+                </div>
+              )}
 
-              <div className="rounded-sm border border-navy-900/15 bg-ivory-50 p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-700">
-                  Our Vision
-                </p>
-                <p className="mt-3 font-serif text-xl leading-relaxed text-navy-950">
-                  <FormattedText content={vision} mode="inline" />
-                </p>
-              </div>
+              {vision && (
+                <div className="rounded-sm border border-navy-900/15 bg-ivory-50 p-8">
+                  {visionEyebrow && (
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-700">
+                      {visionEyebrow}
+                    </p>
+                  )}
+                  <p className="mt-3 font-serif text-xl leading-relaxed text-navy-950">
+                    <FormattedText content={vision} mode="inline" />
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
       </section>
 
       {/* Core Values */}
-      <section className="py-16 lg:py-24 bg-ivory-50 border-y border-ivory-200">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
-              Institutional Principles
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-navy-950 sm:text-4xl">
-              The Values Governing Every Engagement
-            </h2>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-sm border border-navy-900/10 bg-white p-7">
-              <Sparkles className="h-6 w-6 text-gold-600" />
-              <h3 className="mt-4 font-serif text-xl font-bold text-navy-950">
-                Technical Quality
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                We verify specifications, asset provenance, and engineering
-                tolerances rather than relying on assumptions.
-              </p>
+      {valuesVisible && valueCards.length > 0 && (
+        <section className="py-16 lg:py-24 bg-ivory-50 border-y border-ivory-200">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              {valuesEyebrow && (
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+                  {valuesEyebrow}
+                </p>
+              )}
+              {valuesTitle && (
+                <h2 className="mt-2 font-serif text-3xl font-bold text-navy-950 sm:text-4xl">
+                  <FormattedText content={valuesTitle} mode="inline" />
+                </h2>
+              )}
             </div>
 
-            <div className="rounded-sm border border-navy-900/10 bg-white p-7">
-              <ShieldCheck className="h-6 w-6 text-gold-600" />
-              <h3 className="mt-4 font-serif text-xl font-bold text-navy-950">
-                Client Comfort
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Clear communication, structured timelines, and responsive support
-                give clients confidence from enquiry to delivery.
-              </p>
-            </div>
-
-            <div className="rounded-sm border border-navy-900/10 bg-white p-7">
-              <Scale className="h-6 w-6 text-gold-600" />
-              <h3 className="mt-4 font-serif text-xl font-bold text-navy-950">
-                Ethical Integrity
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Zero fabricated representations, transparent commercial terms,
-                and strict adherence to statutory compliance.
-              </p>
-            </div>
-
-            <div className="rounded-sm border border-navy-900/10 bg-white p-7">
-              <Globe2 className="h-6 w-6 text-gold-600" />
-              <h3 className="mt-4 font-serif text-xl font-bold text-navy-950">
-                Global Outlook
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Processes, documentation, and partner standards aligned with
-                international trade and advisory expectations.
-              </p>
+            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {valueCards.map((card, idx) => {
+                const Icon = card.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="rounded-sm border border-navy-900/10 bg-white p-7"
+                  >
+                    <Icon className="h-6 w-6 text-gold-600" />
+                    {card.title && (
+                      <h3 className="mt-4 font-serif text-xl font-bold text-navy-950">
+                        {card.title}
+                      </h3>
+                    )}
+                    {card.body && (
+                      <div className="mt-2 text-sm leading-relaxed text-slate-600">
+                        <FormattedText content={card.body} mode="blocks" />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Executive Leadership & Directorate Section (Configurable & Removable via Admin CMS) */}
+      {/* Executive Leadership & Directorate Section */}
       {isLeadershipVisible ? (
         <section className="py-16 lg:py-24 bg-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
-                Governance &amp; Leadership
-              </p>
-              <h2 className="mt-2 font-serif text-3xl font-bold text-navy-950 sm:text-4xl">
-                Executive Leadership &amp; Directorate
-              </h2>
+              {leadershipEyebrow && (
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+                  {leadershipEyebrow}
+                </p>
+              )}
+              {leadershipHeading && (
+                <h2 className="mt-2 font-serif text-3xl font-bold text-navy-950 sm:text-4xl">
+                  {leadershipHeading}
+                </h2>
+              )}
               {leadershipNotice && (
                 <div className="mt-3 text-sm leading-relaxed text-slate-600">
                   <FormattedText content={leadershipNotice} mode="blocks" />
@@ -248,7 +311,7 @@ export default async function AboutPage() {
                       <img
                         src={profile.imageUrl}
                         alt={profile.fullName || profile.roleTitle}
-                        className="h-16 w-16 rounded-sm object-cover border border-gold-500/40"
+                        className="h-20 w-20 rounded-sm object-cover border border-gold-500/40"
                       />
                     ) : (
                       <div className="flex h-12 w-12 items-center justify-center rounded-sm bg-navy-950 text-gold-400">
@@ -296,14 +359,14 @@ export default async function AboutPage() {
                 href="/divisions"
                 className="inline-flex items-center gap-2 rounded-sm bg-navy-950 px-6 py-3.5 text-sm font-semibold text-white hover:bg-navy-800 transition-colors"
               >
-                <span>Review Our Four Business Divisions</span>
+                <span>{ctaPrimaryLabel}</span>
                 <ArrowRight className="h-4 w-4 text-gold-400" />
               </Link>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 rounded-sm border border-navy-900/25 px-6 py-3.5 text-sm font-semibold text-navy-950 hover:bg-ivory-50 transition-colors"
               >
-                Contact Corporate Desk
+                {ctaSecondaryLabel}
               </Link>
             </div>
           </div>
@@ -315,14 +378,14 @@ export default async function AboutPage() {
               href="/divisions"
               className="inline-flex items-center gap-2 rounded-sm bg-navy-950 px-6 py-3.5 text-sm font-semibold text-white hover:bg-navy-800 transition-colors"
             >
-              <span>Review Our Four Business Divisions</span>
+              <span>{ctaPrimaryLabel}</span>
               <ArrowRight className="h-4 w-4 text-gold-400" />
             </Link>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-sm border border-navy-900/25 px-6 py-3.5 text-sm font-semibold text-navy-950 hover:bg-ivory-50 transition-colors"
             >
-              Contact Corporate Desk
+              {ctaSecondaryLabel}
             </Link>
           </div>
         </section>
